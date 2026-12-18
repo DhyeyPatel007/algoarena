@@ -1,0 +1,450 @@
+[
+  {
+    "topic": "Variables & Types",
+    "title": "Integer division before widening",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7, b = 2;\n        double c = a / b;\n        double d = (double) a / b;\n        System.out.println(c);\n        System.out.println(d);\n    }\n}",
+    "output": "3.0\n3.5",
+    "logic": "1) a=7 and b=2 are both int, so a/b is integer division first: 7/2=3, remainder 1 is discarded. 2) Only after that is 3 widened to double c=3.0. 3) In (double)a/b, a becomes 7.0 before division, so b is promoted to 2.0 and 7.0/2.0=3.5. Trap: assigning to a double does not make the right-hand side floating-point; the cast must happen before dividing."
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "byte overflow wraps around",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        byte b = 127;\n        b++;\n        int x = b + 1;\n        byte c = (byte) (b + 200);\n        System.out.println(b);\n        System.out.println(x);\n        System.out.println(c);\n    }\n}",
+    "output": "-128\n-127\n72",
+    "logic": "1) byte range is -128 to 127, so b starts at its maximum 127. 2) b++ computes 128, which cannot fit, so it wraps modulo 256 to 128-256=-128. 3) b+1 promotes b to int: -128+1=-127, stored in x. 4) b+200 is int arithmetic: -128+200=72, then cast to byte keeps 72. Trap: ++ on a byte silently wraps, while b+1 is promoted to int and does not overflow."
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "char is a number in disguise",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        char c = 'A';\n        c++;\n        int n = c;\n        char d = (char) (c + 2);\n        System.out.println(c);\n        System.out.println(n);\n        System.out.println(d);\n        System.out.println('A' + 'B');\n    }\n}",
+    "output": "B\n66\nD\n131",
+    "logic": "1) 'A' has Unicode/ASCII value 65. 2) c++ moves it to 66, which prints as the character 'B'. 3) Assigning char to int widens it, so n=66. 4) c+2 promotes c to int 66+2=68, cast back to char gives 'D'. 5) 'A'+'B' promotes both chars to int: 65+66=131, printed as a number, not as characters. Trap: char arithmetic produces int unless cast back to char."
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "Post-increment, pre-increment and truncation",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = a++ + ++a;\n        double d = 9.99;\n        int t = (int) d;\n        System.out.println(a);\n        System.out.println(b);\n        System.out.println(t);\n    }\n}",
+    "output": "7\n12\n9",
+    "logic": "1) a starts at 5. 2) a++ contributes its old value 5 to the sum, then a becomes 6. 3) ++a first makes a=7, then contributes 7. 4) b=5+7=12 and final a=7. 5) (int)9.99 truncates toward zero, dropping .99, so t=9 (it does not round to 10). Trap: left-to-right evaluation decides which value each increment contributes."
+  },
+  {
+    "topic": "Operators",
+    "title": "Precedence and left associativity",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(2 + 3 * 4);\n        System.out.println((2 + 3) * 4);\n        System.out.println(10 - 4 - 3);\n        System.out.println(2 * 3 % 4);\n    }\n}",
+    "output": "14\n20\n3\n2",
+    "logic": "1) * binds tighter than +, so 2+3*4 = 2+12 = 14. 2) Parentheses run first: (2+3)*4 = 5*4 = 20. 3) Subtraction is left-associative: 10-4-3 = (10-4)-3 = 6-3 = 3, not 10-(4-3)=9. 4) * and % have equal precedence, left to right: (2*3)%4 = 6%4 = 2."
+  },
+  {
+    "topic": "Operators",
+    "title": "Short-circuit && and || save you",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 0;\n        boolean r = x != 0 && 10 / x > 1;\n        boolean s = true || ++x > 0;\n        System.out.println(r);\n        System.out.println(s);\n        System.out.println(x);\n    }\n}",
+    "output": "false\ntrue\n0",
+    "logic": "1) x=0, so x!=0 is false. 2) && short-circuits: the right side 10/x is never evaluated, so no ArithmeticException, and r=false. 3) For ||, the left side true already decides the result, so ++x is never evaluated and s=true. 4) x was never incremented, so x stays 0. Trap: side effects on the skipped side of && / || simply do not happen."
+  },
+  {
+    "topic": "Operators",
+    "title": "Bitwise operators and shifts",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(5 & 3);\n        System.out.println(5 | 3);\n        System.out.println(5 ^ 3);\n        System.out.println(~5);\n        System.out.println(1 << 4);\n        System.out.println(-8 >> 1);\n    }\n}",
+    "output": "1\n7\n6\n-6\n16\n-4",
+    "logic": "1) 5=101, 3=011. AND keeps bits set in both: 001=1. 2) OR keeps bits set in either: 111=7. 3) XOR keeps bits that differ: 110=6. 4) ~5 flips every bit; in two's complement ~n = -n-1, so ~5=-6. 5) 1<<4 shifts 1 left 4 places = 2^4 = 16. 6) >> is arithmetic shift keeping the sign: -8>>1 = -8/2 = -4."
+  },
+  {
+    "topic": "Operators",
+    "title": "Compound assignment hides a cast",
+    "diff": "Hard",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        byte b = 10;\n        b += 5.5;\n        int a = 5;\n        a += a++;\n        int max = a > b ? a : b;\n        System.out.println(b);\n        System.out.println(a);\n        System.out.println(max);\n    }\n}",
+    "output": "15\n10\n15",
+    "logic": "1) b+=5.5 means b=(byte)(b+5.5): 10+5.5=15.5, implicit cast truncates to byte 15. Plain b=b+5.5 would not compile. 2) a+=a++ : the left a (5) is saved, a++ contributes 5 and makes a=6, then 5+5=10 is assigned back, overwriting the increment, so a=10. 3) Ternary: a>b is 10>15=false, so max takes b=15."
+  },
+  {
+    "topic": "If-Else",
+    "title": "Dangling else binds to nearest if",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 5, y = 10;\n        if (x > 0)\n            if (y > 20)\n                System.out.println(\"A\");\n            else\n                System.out.println(\"B\");\n        System.out.println(\"C\");\n    }\n}",
+    "output": "B\nC",
+    "logic": "1) x>0 is 5>0=true, so control enters the outer if. 2) Inner test y>20 is 10>20=false. 3) The else belongs to the nearest unmatched if (the inner one), despite indentation suggesting otherwise, so B prints. 4) C is outside both ifs and always prints. Trap: indentation means nothing; else pairs with the closest if."
+  },
+  {
+    "topic": "If-Else",
+    "title": "Else-if ladder stops at first true",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int marks = 85;\n        if (marks >= 90)\n            System.out.println(\"A\");\n        else if (marks >= 75)\n            System.out.println(\"B\");\n        else if (marks >= 60)\n            System.out.println(\"C\");\n        else\n            System.out.println(\"F\");\n    }\n}",
+    "output": "B",
+    "logic": "1) marks=85. Test 1: 85>=90 false. 2) Test 2: 85>=75 true, so B prints. 3) Once a branch runs, the rest of the ladder (marks>=60, else) is skipped entirely, even though 85>=60 is also true. Trap: an else-if ladder prints exactly one branch — order conditions from highest threshold down."
+  },
+  {
+    "topic": "If-Else",
+    "title": "Assignment inside if condition",
+    "diff": "Hard",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        boolean flag = false;\n        if (flag = true)\n            System.out.println(\"ON\");\n        else\n            System.out.println(\"OFF\");\n        System.out.println(flag);\n    }\n}",
+    "output": "ON\ntrue",
+    "logic": "1) flag=false initially. 2) flag=true is an assignment, not a comparison: it stores true into flag, and the assignment expression itself has value true. 3) The if sees true, so ON prints and else is skipped. 4) flag is now permanently true, so the last line prints true. Trap: this compiles only because flag is boolean; with == it would print OFF. With an int variable it would be a compile error."
+  },
+  {
+    "topic": "If-Else",
+    "title": "Leap year: the century trap",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] years = {1900, 2000, 2024, 2023};\n        for (int y : years) {\n            boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\n            System.out.println(y + \" \" + leap);\n        }\n    }\n}",
+    "output": "1900 false\n2000 true\n2024 true\n2023 false",
+    "logic": "1) 1900: divisible by 4 and by 100, so first part fails; 1900%400=300, not 0, so false. 2) 2000: divisible by 100 kills first part, but 2000%400=0, so true. 3) 2024: 2024%4=0 and 2024%100=24, first part true, so true. 4) 2023: 2023%4=3 and 2023%400=23, both false. Trap: checking only %4 wrongly makes 1900 a leap year; && binds tighter than ||, so the parentheses group as written."
+  },
+  {
+    "topic": "Switch",
+    "title": "Fall-through without break",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int day = 2;\n        switch (day) {\n            case 1: System.out.println(\"Mon\");\n            case 2: System.out.println(\"Tue\");\n            case 3: System.out.println(\"Wed\"); break;\n            default: System.out.println(\"Other\");\n        }\n    }\n}",
+    "output": "Tue\nWed",
+    "logic": "1) day=2 matches case 2, so execution jumps straight to Tue (Mon is skipped). 2) There is no break after Tue, so control falls through into case 3 and Wed prints. 3) The break after Wed exits the switch, so default never runs. Trap: case labels are entry points, not blocks — without break, everything below the match runs."
+  },
+  {
+    "topic": "Switch",
+    "title": "Grouped cases: vowel check",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        char ch = 'e';\n        switch (ch) {\n            case 'a': case 'e': case 'i': case 'o': case 'u':\n                System.out.println(\"Vowel\");\n                break;\n            default:\n                System.out.println(\"Consonant\");\n        }\n    }\n}",
+    "output": "Vowel",
+    "logic": "1) ch='e' matches case 'e'. 2) Cases 'a','e','i','o','u' have no statements or breaks between them, so they all share the same body — this is deliberate fall-through used as OR. 3) Vowel prints, break exits, default is skipped. Note: uppercase 'E' would not match any case and would print Consonant."
+  },
+  {
+    "topic": "Switch",
+    "title": "default in the middle falls through",
+    "diff": "Hard",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 9;\n        switch (x) {\n            case 1: System.out.println(\"One\"); break;\n            default: System.out.println(\"Default\");\n            case 2: System.out.println(\"Two\"); break;\n            case 3: System.out.println(\"Three\");\n        }\n    }\n}",
+    "output": "Default\nTwo",
+    "logic": "1) x=9 matches no case, so execution jumps to default wherever it is written — position does not matter for entry. 2) Default prints, but there is no break after it, so control falls through into case 2 and Two prints. 3) The break after Two exits; Three never prints. Trap: default is not automatically last or automatically protected by a break."
+  },
+  {
+    "topic": "Switch",
+    "title": "Switch on String with expression value",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String grade = \"B\";\n        int points;\n        switch (grade) {\n            case \"A\": points = 4; break;\n            case \"B\": points = 3; break;\n            case \"C\": points = 2; break;\n            default: points = 0;\n        }\n        System.out.println(points);\n        System.out.println(10 / 3);\n        switch (10 / 3) {\n            case 3: System.out.println(\"three\"); break;\n            default: System.out.println(\"other\");\n        }\n    }\n}",
+    "output": "3\n3\nthree",
+    "logic": "1) grade=\"B\" matches case \"B\" by equals() comparison (String switch does not use ==), so points=3 and break exits. 2) 10/3 is integer division = 3, printed as 3. 3) The second switch value is also 3, matching case 3, so three prints. Trap: switch accepts String, char and enum, but not long, float or double."
+  },
+  {
+    "topic": "Loops",
+    "title": "Off-by-one: < versus <=",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0, count = 0;\n        for (int i = 1; i < 5; i++) {\n            sum += i;\n            count++;\n        }\n        System.out.println(count);\n        System.out.println(sum);\n    }\n}",
+    "output": "4\n10",
+    "logic": "1) i takes values 1,2,3,4; when i becomes 5, test 5<5 fails and loop ends. Iterations = 5-1 = 4. 2) sum builds: 0+1=1, 1+2=3, 3+3=6, 6+4=10. Check by formula: sum 1..4 = 4*5/2 = 10. 3) count increments once per iteration: 4. Trap: i<5 excludes 5; i<=5 would give 5 iterations and sum 15."
+  },
+  {
+    "topic": "Loops",
+    "title": "while may skip, do-while runs once",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int i = 10;\n        while (i < 5) {\n            System.out.println(\"while \" + i);\n            i++;\n        }\n        do {\n            System.out.println(\"do \" + i);\n            i++;\n        } while (i < 5);\n        System.out.println(\"end \" + i);\n    }\n}",
+    "output": "do 10\nend 11",
+    "logic": "1) i=10. while tests first: 10<5 false, body runs 0 times, i stays 10. 2) do-while runs the body before testing: prints do 10, i becomes 11, then test 11<5 false, loop ends. Body ran exactly 1 time. 3) Final i=11. Trap: do-while guarantees at least one execution even when the condition is false from the start."
+  },
+  {
+    "topic": "Loops",
+    "title": "continue skips, break exits inner only",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 3; i++) {\n            for (int j = 1; j <= 3; j++) {\n                if (j == 2) continue;\n                if (i == 3 && j == 3) break;\n                System.out.println(i + \",\" + j);\n            }\n        }\n    }\n}",
+    "output": "1,1\n1,3\n2,1\n2,3\n3,1",
+    "logic": "1) i=1: j=1 prints 1,1; j=2 hits continue, skipping only that j; j=3 prints 1,3. 2) i=2: same pattern prints 2,1 then 2,3 (j=2 skipped). 3) i=3: j=1 prints 3,1; j=2 continue; j=3 hits break, which exits only the inner j loop. 4) Outer loop then increments i to 4, test fails, done. Total inner iterations attempted: 3 per outer row = 9, but only 5 print. Trap: break/continue affect the innermost loop only, without a label."
+  },
+  {
+    "topic": "Loops",
+    "title": "Doubling loop: logarithmic iterations",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 1, steps = 0;\n        while (n < 100) {\n            n *= 2;\n            steps++;\n        }\n        System.out.println(steps);\n        System.out.println(n);\n        int total = 0;\n        for (int i = 10; i > 0; i -= 3) total += i;\n        System.out.println(total);\n    }\n}",
+    "output": "7\n128\n22",
+    "logic": "1) n doubles each iteration: 1->2 (steps1) ->4 (2) ->8 (3) ->16 (4) ->32 (5) ->64 (6) ->128 (7). Now 128<100 false. Iterations = ceil(log2 100) = 7, final n=2^7=128. 2) Reverse loop i = 10,7,4,1 then i=-2 stops: 4 iterations. total = 10+7+4+1 = 22. Trap: the loop overshoots past 100 instead of landing on it, and the last i=1 is included because test is i>0."
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Instance fields separate, static shared",
+    "diff": "Medium",
+    "code": "class Counter {\n    int mine = 0;\n    static int shared = 0;\n    void bump() { mine++; shared++; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Counter a = new Counter();\n        Counter b = new Counter();\n        a.bump();\n        a.bump();\n        b.bump();\n        System.out.println(a.mine + \" \" + b.mine);\n        System.out.println(Counter.shared);\n    }\n}",
+    "output": "2 1\n3",
+    "logic": "1) Each object gets its own mine: a.mine=0, b.mine=0, but shared is one class-level variable =0. 2) a.bump() twice: a.mine 0->1->2, shared 0->1->2. 3) b.bump(): b.mine 0->1, shared 2->3. 4) Prints a.mine=2, b.mine=1, shared=3. Trap: static belongs to the class, not to any object, so all objects see the same shared."
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Reference aliasing: two names, one object",
+    "diff": "Medium",
+    "code": "class Box { int x; }\npublic class Main {\n    public static void main(String[] args) {\n        Box b1 = new Box();\n        b1.x = 10;\n        Box b2 = b1;\n        b2.x = 99;\n        Box b3 = new Box();\n        b3.x = 5;\n        System.out.println(b1.x);\n        System.out.println(b2.x);\n        System.out.println(b3.x);\n        System.out.println(b1 == b2);\n        System.out.println(b1 == b3);\n    }\n}",
+    "output": "99\n99\n5\ntrue\nfalse",
+    "logic": "1) b1 points to object1, b1.x=10. 2) Box b2=b1 copies the reference, not the object — b2 points to the same object1. 3) b2.x=99 changes object1, so b1.x also reads 99. 4) b3=new Box() is a separate object2 with x=5. 5) == on references compares identity: b1==b2 true (same object), b1==b3 false. Trap: assignment of objects never clones them."
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Pass-by-value: primitive vs object",
+    "diff": "Hard",
+    "code": "class Wallet { int cash = 100; }\npublic class Main {\n    static void change(int n, Wallet w) {\n        n = 999;\n        w.cash = 50;\n        w = new Wallet();\n        w.cash = 1;\n    }\n    public static void main(String[] args) {\n        int n = 10;\n        Wallet w = new Wallet();\n        change(n, w);\n        System.out.println(n);\n        System.out.println(w.cash);\n    }\n}",
+    "output": "10\n50",
+    "logic": "1) Java is always pass-by-value: parameter n gets a copy of 10; n=999 changes only the copy, caller's n stays 10. 2) Parameter w gets a copy of the reference, pointing to the same Wallet, so w.cash=50 changes the caller's object to 50. 3) w=new Wallet() repoints only the local copy; w.cash=1 affects that new throwaway object. 4) Caller still sees cash=50. Trap: you can mutate the object through the copied reference, but reassigning the parameter does nothing to the caller."
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Default field values",
+    "diff": "Easy",
+    "code": "class Student {\n    String name;\n    int age;\n    double gpa;\n    boolean active;\n    char grade;\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student();\n        System.out.println(s.name);\n        System.out.println(s.age);\n        System.out.println(s.gpa);\n        System.out.println(s.active);\n        System.out.println((int) s.grade);\n    }\n}",
+    "output": "null\n0\n0.0\nfalse\n0",
+    "logic": "1) Fields (not local variables) get automatic defaults when the object is created. 2) Reference type String defaults to null. 3) int defaults to 0, double to 0.0, boolean to false. 4) char defaults to the null character '\\u0000', whose numeric value (int)s.grade reveals as 0. Trap: local variables get NO default — using one uninitialized is a compile error, unlike fields."
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "this.x resolves shadowing",
+    "diff": "Easy",
+    "code": "class Point {\n    int x, y;\n    Point(int x, int y) {\n        this.x = x;\n        y = y;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Point p = new Point(3, 4);\n        System.out.println(p.x);\n        System.out.println(p.y);\n    }\n}",
+    "output": "3\n0",
+    "logic": "1) Parameters x=3, y=4 shadow the fields of the same name. 2) this.x=x means field x = parameter x = 3. Correct. 3) y=y assigns the parameter to itself; the field y is never touched and keeps its default 0. 4) So p.x=3 but p.y=0. Trap: without this., the field is hidden by the parameter and silently stays at its default."
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Constructor chaining with this()",
+    "diff": "Medium",
+    "code": "class Book {\n    String title;\n    int price;\n    Book() { this(\"Unknown\", 0); }\n    Book(String title) { this(title, 100); }\n    Book(String title, int price) {\n        this.title = title;\n        this.price = price;\n        System.out.println(\"created \" + title + \" \" + price);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Book a = new Book();\n        Book b = new Book(\"Java\");\n        System.out.println(a.title + \" \" + a.price);\n        System.out.println(b.title + \" \" + b.price);\n    }\n}",
+    "output": "created Unknown 0\ncreated Java 100\nUnknown 0\nJava 100",
+    "logic": "1) new Book() calls Book(), whose first line this(\"Unknown\",0) delegates to the 2-arg constructor, which sets fields and prints created Unknown 0. 2) new Book(\"Java\") delegates via this(title,100) to the same 2-arg constructor: created Java 100. 3) Fields confirm a=Unknown/0, b=Java/100. Trap: this(...) must be the first statement, and the real initialization happens once in the target constructor."
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Static block, init block, constructor order",
+    "diff": "Hard",
+    "code": "class Demo {\n    static { System.out.println(\"static\"); }\n    { System.out.println(\"init\"); }\n    Demo() { System.out.println(\"ctor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Demo a = new Demo();\n        Demo b = new Demo();\n    }\n}",
+    "output": "static\ninit\nctor\ninit\nctor",
+    "logic": "1) First new Demo() loads the class: static block runs once, printing static. 2) Then per-object steps: instance initializer block prints init, then constructor body prints ctor. 3) Second new Demo(): class already loaded, so static does NOT run again; only init then ctor repeat. Trap: static block = once per class, init block = once per object, always before the constructor body."
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Overload resolution and copy constructor",
+    "diff": "Medium",
+    "code": "class Temp {\n    double value;\n    Temp(int v) { value = v; System.out.println(\"int ctor\"); }\n    Temp(double v) { value = v; System.out.println(\"double ctor\"); }\n    Temp(Temp other) { value = other.value; System.out.println(\"copy ctor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Temp a = new Temp(5);\n        Temp b = new Temp(5.0);\n        Temp c = new Temp(a);\n        c.value = 99;\n        System.out.println(a.value);\n        System.out.println(c.value);\n    }\n}",
+    "output": "int ctor\ndouble ctor\ncopy ctor\n5.0\n99.0",
+    "logic": "1) new Temp(5): literal 5 is int, exact match wins -> int ctor, a.value widened to 5.0. 2) new Temp(5.0): literal is double -> double ctor. 3) new Temp(a): argument is a Temp -> copy constructor copies a.value (5.0) into a brand-new object c. 4) c.value=99 changes only c; a.value stays 5.0. Trap: overload choice is compile-time by argument type, and a copy constructor makes an independent object, unlike b=a aliasing."
+  },
+  {
+    "topic": "Strings",
+    "title": "Immutability: concat result discarded",
+    "diff": "Easy",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Java\";\n        s.concat(\" Rocks\");\n        System.out.println(s);\n        s = s.concat(\" Rocks\");\n        System.out.println(s);\n        System.out.println(s.length());\n    }\n}",
+    "output": "Java\nJava Rocks\n10",
+    "logic": "1) s=\"Java\". s.concat(\" Rocks\") creates a NEW string \"Java Rocks\" but the result is thrown away — Strings are immutable, so s still points to \"Java\". 2) s=s.concat(\" Rocks\") reassigns s to the new string. 3) Length: \"Java\" (4) + \" Rocks\" (6) = 10. Trap: every String method returns a new String; without assignment, nothing changes."
+  },
+  {
+    "topic": "Strings",
+    "title": "== versus equals and the string pool",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"hi\";\n        String b = \"hi\";\n        String c = new String(\"hi\");\n        String d = c.intern();\n        System.out.println(a == b);\n        System.out.println(a == c);\n        System.out.println(a.equals(c));\n        System.out.println(a == d);\n    }\n}",
+    "output": "true\nfalse\ntrue\ntrue",
+    "logic": "1) Literals \"hi\" are pooled: a and b point to the same pooled object, so a==b is true. 2) new String(\"hi\") forces a fresh heap object, so a==c is false even though contents match. 3) equals() compares characters: a.equals(c) is true. 4) c.intern() returns the pooled instance, so a==d is true. Trap: == compares references; always use equals() for content."
+  },
+  {
+    "topic": "Strings",
+    "title": "substring end index is exclusive",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Programming\";\n        System.out.println(s.substring(0, 4));\n        System.out.println(s.substring(3));\n        System.out.println(s.charAt(1));\n        System.out.println(s.indexOf('g'));\n        System.out.println(s.indexOf('z'));\n    }\n}",
+    "output": "Prog\ngramming\nr\n3\n-1",
+    "logic": "1) Indices: P0 r1 o2 g3 r4 a5 m6 m7 i8 n9 g10, length 11. 2) substring(0,4) takes indices 0..3 (end 4 excluded): Prog — length = 4-0 = 4. 3) substring(3) takes from 3 to end: gramming. 4) charAt(1)='r'. 5) indexOf('g') returns the FIRST match, index 3 (not 10). 6) 'z' is absent, so indexOf returns -1. Trap: substring(begin,end) excludes end."
+  },
+  {
+    "topic": "Strings",
+    "title": "Concatenation goes left to right",
+    "diff": "Medium",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"x\" + 1 + 2);\n        System.out.println(1 + 2 + \"x\");\n        System.out.println(\"x\" + (1 + 2));\n        System.out.println(1 + 2);\n        System.out.println(\"Result: \" + 5 * 2);\n    }\n}",
+    "output": "x12\n3x\nx3\n3\nResult: 10",
+    "logic": "1) + is left-associative. \"x\"+1 = \"x1\" (string), then \"x1\"+2 = \"x12\" — once a String appears, later + means concat. 2) 1+2=3 (both int, addition), then 3+\"x\"=\"3x\". 3) Parentheses force 1+2=3 first: \"x3\". 4) Pure ints: 3. 5) * before +: 5*2=10, then concat: Result: 10."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Factorial call stack",
+    "diff": "Easy",
+    "code": "public class Main {\n    static int fact(int n) {\n        if (n == 0) return 1;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(5));\n    }\n}",
+    "output": "120",
+    "logic": "1) Calls descend: fact(5)=5*fact(4), fact(4)=4*fact(3), fact(3)=3*fact(2), fact(2)=2*fact(1), fact(1)=1*fact(0). 2) Base case fact(0)=1 stops the descent — 6 calls total, stack depth 6. 3) Returns unwind: fact(1)=1*1=1, fact(2)=2*1=2, fact(3)=3*2=6, fact(4)=4*6=24, fact(5)=5*24=120. Trap: without the base case, calls never stop and you get StackOverflowError."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Fibonacci exponential call tree",
+    "diff": "Hard",
+    "code": "public class Main {\n    static int calls = 0;\n    static int fib(int n) {\n        calls++;\n        if (n <= 1) return n;\n        return fib(n - 1) + fib(n - 2);\n    }\n    public static void main(String[] args) {\n        System.out.println(fib(6));\n        System.out.println(calls);\n    }\n}",
+    "output": "8\n25",
+    "logic": "1) fib sequence: fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5, fib(6)=fib(5)+fib(4)=5+3=8. 2) Call count C(n)=1+C(n-1)+C(n-2), C(0)=C(1)=1: C(2)=3, C(3)=5, C(4)=9, C(5)=15, C(6)=25. 3) Same subproblems (e.g. fib(3)) are recomputed many times — that is why naive recursion is exponential, O(2^n). Trap: correct answer, terrible cost; memoization fixes it."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Print before vs after recursive call",
+    "diff": "Medium",
+    "code": "public class Main {\n    static void show(int n) {\n        if (n == 0) return;\n        System.out.print(n + \" \");\n        show(n - 1);\n        System.out.print(n + \" \");\n    }\n    public static void main(String[] args) {\n        show(3);\n        System.out.println();\n    }\n}",
+    "output": "3 2 1 1 2 3 ",
+    "logic": "1) Descending: show(3) prints 3, calls show(2) prints 2, calls show(1) prints 1, calls show(0) which returns immediately. 2) Unwinding: show(1) resumes after its call and prints 1, show(2) prints 2, show(3) prints 3. 3) Result is a palindrome: 3 2 1 1 2 3 (with trailing space). Trap: code before the recursive call runs on the way down, code after runs on the way back up, in reverse order."
+  },
+  {
+    "topic": "Recursion",
+    "title": "Sum of digits and Euclid GCD",
+    "diff": "Medium",
+    "code": "public class Main {\n    static int digitSum(int n) {\n        if (n == 0) return 0;\n        return n % 10 + digitSum(n / 10);\n    }\n    static int gcd(int a, int b) {\n        if (b == 0) return a;\n        return gcd(b, a % b);\n    }\n    public static void main(String[] args) {\n        System.out.println(digitSum(1234));\n        System.out.println(gcd(48, 36));\n    }\n}",
+    "output": "10\n12",
+    "logic": "1) digitSum(1234): last digit 4 + digitSum(123); =4+3+digitSum(12); =4+3+2+digitSum(1); =4+3+2+1+digitSum(0)=4+3+2+1+0=10. Each call strips one digit via %10 and /10 — 5 calls for 4 digits. 2) gcd(48,36)=gcd(36,48%36=12)=gcd(12,36%12=0)=12 by base case b==0. Only 3 calls — Euclid shrinks fast."
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "instanceof and null",
+    "diff": "Easy",
+    "code": "class Animal {}\nclass Dog extends Animal {}\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        Animal b = new Animal();\n        Animal c = null;\n        System.out.println(a instanceof Dog);\n        System.out.println(a instanceof Animal);\n        System.out.println(b instanceof Dog);\n        System.out.println(c instanceof Animal);\n    }\n}",
+    "output": "true\ntrue\nfalse\nfalse",
+    "logic": "1) a actually holds a Dog object, so a instanceof Dog is true, and since Dog extends Animal, a instanceof Animal is also true. 2) b holds a plain Animal, not a Dog: false — instanceof checks the real object, not the reference type. 3) null instanceof anything is always false (no exception). Trap: instanceof asks about the runtime object; a parent object is never an instance of its child."
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Safe downcasting with instanceof",
+    "diff": "Medium",
+    "code": "class Shape { void draw() { System.out.println(\"shape\"); } }\nclass Circle extends Shape {\n    void draw() { System.out.println(\"circle\"); }\n    void radius() { System.out.println(\"r=5\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        s.draw();\n        if (s instanceof Circle) {\n            Circle c = (Circle) s;\n            c.radius();\n        }\n        Shape plain = new Shape();\n        System.out.println(plain instanceof Circle);\n    }\n}",
+    "output": "circle\nr=5\nfalse",
+    "logic": "1) s is declared Shape but holds a Circle, so s.draw() runs Circle's override: circle. 2) radius() is not in Shape, so s.radius() would not compile; instanceof confirms the object really is a Circle, making the downcast (Circle)s safe. 3) c.radius() prints r=5. 4) plain holds a real Shape, instanceof Circle is false — casting it would throw ClassCastException. Trap: check with instanceof before downcasting."
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Enum values, ordinal and switch",
+    "diff": "Easy",
+    "code": "enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }\npublic class Main {\n    public static void main(String[] args) {\n        Day d = Day.SAT;\n        System.out.println(d);\n        System.out.println(d.ordinal());\n        System.out.println(Day.values().length);\n        switch (d) {\n            case SAT: case SUN:\n                System.out.println(\"Weekend\"); break;\n            default:\n                System.out.println(\"Weekday\");\n        }\n    }\n}",
+    "output": "SAT\n5\n7\nWeekend",
+    "logic": "1) Printing an enum prints its name: SAT. 2) ordinal() is the zero-based position: MON0 TUE1 WED2 THU3 FRI4 SAT5 SUN6, so 5. 3) Day.values() returns all constants: length 7. 4) Switch on enum uses bare case labels (case SAT, not Day.SAT); SAT matches, grouped with SUN, prints Weekend. Trap: never rely on ordinal for logic — reordering constants silently changes it."
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Enum with fields and constructor",
+    "diff": "Medium",
+    "code": "enum Size {\n    S(36), M(38), L(40);\n    private int chest;\n    Size(int chest) { this.chest = chest; }\n    int getChest() { return chest; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Size s = Size.M;\n        System.out.println(s);\n        System.out.println(s.getChest());\n        for (Size x : Size.values())\n            System.out.print(x + \"=\" + x.getChest() + \" \");\n        System.out.println();\n    }\n}",
+    "output": "M\n38\nS=36 M=38 L=40 ",
+    "logic": "1) Each constant calls the enum constructor once at class load: S(36), M(38), L(40) store chest values. 2) s=Size.M, printing gives its name M, getChest() returns 38. 3) Loop over values() in declaration order prints S=36 M=38 L=40 (trailing space). Trap: enum constructors are implicitly private — you can never write new Size(...); the constants are the only instances."
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Field hiding vs method overriding",
+    "diff": "Hard",
+    "code": "class Parent {\n    int x = 10;\n    void show() { System.out.println(\"Parent \" + x); }\n}\nclass Child extends Parent {\n    int x = 20;\n    void show() { System.out.println(\"Child \" + x); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        System.out.println(p.x);\n        p.show();\n        Child c = new Child();\n        System.out.println(c.x);\n    }\n}",
+    "output": "10\nChild 20\n20",
+    "logic": "1) A Child object actually contains BOTH x fields: Parent.x=10 and Child.x=20 (fields are hidden, not overridden). 2) p.x uses the reference type Parent, so it reads 10. 3) p.show() uses the object type Child (dynamic dispatch), so Child's show runs and its x is 20: Child 20. 4) c.x uses Child reference: 20. Trap: fields/static methods bind by reference type at compile time; instance methods bind by object type at runtime."
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Constructor order: parent first",
+    "diff": "Medium",
+    "code": "class A {\n    A() { System.out.println(\"A ctor\"); }\n}\nclass B extends A {\n    B() { System.out.println(\"B ctor\"); }\n}\nclass C extends B {\n    C() { System.out.println(\"C ctor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        C obj = new C();\n    }\n}",
+    "output": "A ctor\nB ctor\nC ctor",
+    "logic": "1) new C() calls C(), which implicitly calls super() = B() as its first step. 2) B() implicitly calls super() = A(). 3) A() body runs first: A ctor. 4) Then B body: B ctor. Then C body: C ctor. Trap: constructors execute parent-to-child even though calls chain child-to-parent; every constructor starts with an implicit super() unless you write this(...) or super(...)."
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "super.method() plus override",
+    "diff": "Medium",
+    "code": "class Vehicle {\n    int speed = 60;\n    void start() { System.out.println(\"Vehicle starting\"); }\n}\nclass Car extends Vehicle {\n    int speed = 120;\n    void start() {\n        super.start();\n        System.out.println(\"Car speed \" + speed);\n        System.out.println(\"Vehicle speed \" + super.speed);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Car c = new Car();\n        c.start();\n    }\n}",
+    "output": "Vehicle starting\nCar speed 120\nVehicle speed 60",
+    "logic": "1) c.start() runs Car's override. 2) super.start() explicitly runs Vehicle's version: Vehicle starting. 3) Plain speed means Car.speed=120 (nearest field). 4) super.speed reaches the hidden Vehicle.speed=60. Trap: super. accesses the parent's field/method that the child hid/overrode; without it you only see the child's."
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Explicit super(args) to parent constructor",
+    "diff": "Medium",
+    "code": "class Person {\n    String name;\n    Person(String name) {\n        this.name = name;\n        System.out.println(\"Person: \" + name);\n    }\n}\nclass Employee extends Person {\n    int id;\n    Employee(String name, int id) {\n        super(name);\n        this.id = id;\n        System.out.println(\"Employee id: \" + id);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Employee e = new Employee(\"Asha\", 101);\n        System.out.println(e.name + \" \" + e.id);\n    }\n}",
+    "output": "Person: Asha\nEmployee id: 101\nAsha 101",
+    "logic": "1) Person has only a parameterized constructor — no no-arg constructor exists. 2) Employee's constructor must call super(name) explicitly as its first line; an implicit super() would not compile. 3) Person part initializes first: name=Asha, prints Person: Asha. 4) Then Employee body: id=101. Final state name=Asha, id=101, both accessible through e (name is inherited)."
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Dynamic dispatch through parent array",
+    "diff": "Easy",
+    "code": "class Animal { void sound() { System.out.println(\"...\"); } }\nclass Dog extends Animal { void sound() { System.out.println(\"Woof\"); } }\nclass Cat extends Animal { void sound() { System.out.println(\"Meow\"); } }\npublic class Main {\n    public static void main(String[] args) {\n        Animal[] zoo = { new Dog(), new Cat(), new Animal() };\n        for (Animal a : zoo) a.sound();\n    }\n}",
+    "output": "Woof\nMeow\n...",
+    "logic": "1) The array type is Animal[], but each slot holds a different real object: Dog, Cat, Animal. 2) a.sound() is resolved at runtime by the object's class: Dog->Woof, Cat->Meow, Animal->... 3) Same call site, three behaviors — that is polymorphism. Trap: the reference type decides which methods you may call; the object type decides which override actually runs."
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Overloading vs overriding",
+    "diff": "Hard",
+    "code": "class Base {\n    void show(Object o) { System.out.println(\"Base Object\"); }\n}\nclass Derived extends Base {\n    void show(String s) { System.out.println(\"Derived String\"); }\n    void show(Object o) { System.out.println(\"Derived Object\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Base b = new Derived();\n        b.show(\"hi\");\n        Derived d = new Derived();\n        d.show(\"hi\");\n    }\n}",
+    "output": "Derived Object\nDerived String",
+    "logic": "1) b.show(\"hi\"): compile time looks at reference type Base, which only has show(Object), so that signature is chosen; runtime dispatch then runs Derived's override of show(Object): Derived Object. 2) d.show(\"hi\"): reference type Derived sees both overloads and picks the most specific, show(String): Derived String. Trap: overload selection is compile-time by reference+argument types; override selection is runtime by object type. Same argument, different result."
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Static methods are hidden, not overridden",
+    "diff": "Hard",
+    "code": "class P {\n    static void hello() { System.out.println(\"P static\"); }\n    void greet() { System.out.println(\"P greet\"); }\n}\nclass Q extends P {\n    static void hello() { System.out.println(\"Q static\"); }\n    void greet() { System.out.println(\"Q greet\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        P obj = new Q();\n        obj.hello();\n        obj.greet();\n        Q.hello();\n    }\n}",
+    "output": "P static\nQ greet\nQ static",
+    "logic": "1) obj.hello(): hello is static, bound at compile time by reference type P, so P static prints despite the object being Q. 2) obj.greet(): greet is an instance method, dynamically dispatched to Q's override: Q greet. 3) Q.hello() names the class directly: Q static. Trap: static methods are hidden, not overridden — calling them through an object reference is legal but misleading."
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "toString override and polymorphic parameter",
+    "diff": "Medium",
+    "code": "class Shape {\n    double area() { return 0; }\n    public String toString() { return \"Shape area=\" + area(); }\n}\nclass Square extends Shape {\n    int side;\n    Square(int side) { this.side = side; }\n    double area() { return side * side; }\n}\npublic class Main {\n    static void printArea(Shape s) {\n        System.out.println(s);\n        System.out.println(s.area());\n    }\n    public static void main(String[] args) {\n        printArea(new Square(5));\n        printArea(new Shape());\n    }\n}",
+    "output": "Shape area=25.0\n25.0\nShape area=0.0\n0.0",
+    "logic": "1) printArea takes a Shape parameter but receives a Square: println(s) calls toString(), inherited from Shape, which internally calls area() — dynamically dispatched to Square.area()=5*5=25.0. 2) s.area() directly also gives 25.0. 3) With a plain Shape, area() returns 0, so Shape area=0.0 and 0.0. Trap: even inside the parent's toString, the child's override of area() runs."
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Setter validation rejects bad value",
+    "diff": "Easy",
+    "code": "class Student {\n    private int marks;\n    void setMarks(int m) {\n        if (m >= 0 && m <= 100) marks = m;\n        else System.out.println(\"Invalid: \" + m);\n    }\n    int getMarks() { return marks; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student();\n        s.setMarks(85);\n        System.out.println(s.getMarks());\n        s.setMarks(150);\n        System.out.println(s.getMarks());\n        s.setMarks(-5);\n        System.out.println(s.getMarks());\n    }\n}",
+    "output": "85\nInvalid: 150\n85\nInvalid: -5\n85",
+    "logic": "1) marks is private, so only setMarks can change it. 2) setMarks(85): 0<=85<=100 true, marks=85. 3) setMarks(150): out of range, prints Invalid: 150 and marks stays 85 — the old valid value is preserved. 4) setMarks(-5): invalid too, marks still 85. Trap: validation in the setter makes an invalid state impossible from outside."
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Clamping inside setter",
+    "diff": "Medium",
+    "code": "class Thermostat {\n    private int temp = 20;\n    void setTemp(int t) {\n        if (t < 16) temp = 16;\n        else if (t > 30) temp = 30;\n        else temp = t;\n    }\n    int getTemp() { return temp; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Thermostat th = new Thermostat();\n        System.out.println(th.getTemp());\n        th.setTemp(45);\n        System.out.println(th.getTemp());\n        th.setTemp(5);\n        System.out.println(th.getTemp());\n        th.setTemp(24);\n        System.out.println(th.getTemp());\n    }\n}",
+    "output": "20\n30\n16\n24",
+    "logic": "1) Default temp=20. 2) setTemp(45): above max, clamped to 30 (not rejected, not stored as 45). 3) setTemp(5): below min, clamped to 16. 4) setTemp(24): inside 16..30, stored as 24. Trap: encapsulation lets the class decide policy — reject, clamp, or transform — while callers just call the setter."
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Read-only property: getter, no setter",
+    "diff": "Medium",
+    "code": "class Circle {\n    private double radius;\n    Circle(double radius) {\n        this.radius = radius < 0 ? 0 : radius;\n    }\n    double getRadius() { return radius; }\n    double area() { return 3.14 * radius * radius; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Circle c = new Circle(10);\n        System.out.println(c.getRadius());\n        System.out.println(c.area());\n        Circle bad = new Circle(-5);\n        System.out.println(bad.getRadius());\n        System.out.println(bad.area());\n    }\n}",
+    "output": "10.0\n314.0\n0.0\n0.0",
+    "logic": "1) radius is private with a getter but no setter, so after construction it cannot be changed from outside. 2) Circle(10): radius=10.0, area=3.14*10*10=314.0. 3) Circle(-5): constructor validation converts negative to 0, so radius=0.0 and area=0.0. Trap: area is computed on demand from the private field, never stored, so it can never go stale."
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Masked getter hides the secret",
+    "diff": "Medium",
+    "code": "class User {\n    private String password;\n    User(String password) { this.password = password; }\n    String getMaskedPassword() {\n        String stars = \"\";\n        for (int i = 0; i < password.length(); i++) stars += \"*\";\n        return stars;\n    }\n    boolean check(String attempt) { return password.equals(attempt); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        User u = new User(\"secret1\");\n        System.out.println(u.getMaskedPassword());\n        System.out.println(u.check(\"secret1\"));\n        System.out.println(u.check(\"wrong\"));\n    }\n}",
+    "output": "*******\ntrue\nfalse",
+    "logic": "1) password=\"secret1\" (7 characters) is private; there is no getter returning it directly. 2) getMaskedPassword loops i=0..6 (7 iterations), appending one * each time: *******. 3) check compares inside the class with equals: \"secret1\" matches -> true; \"wrong\" -> false. Trap: encapsulation can expose behavior (check, mask) without ever exposing the data itself."
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Deposit and withdraw basics",
+    "diff": "Easy",
+    "code": "class BankAccount {\n    private String holder;\n    private double balance;\n    BankAccount(String holder, double balance) {\n        this.holder = holder;\n        this.balance = balance;\n    }\n    void deposit(double amt) { if (amt > 0) balance += amt; }\n    void withdraw(double amt) { if (amt > 0 && amt <= balance) balance -= amt; }\n    double getBalance() { return balance; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount acc = new BankAccount(\"Asha\", 1000);\n        acc.deposit(500);\n        System.out.println(acc.getBalance());\n        acc.withdraw(300);\n        System.out.println(acc.getBalance());\n        acc.deposit(-200);\n        System.out.println(acc.getBalance());\n    }\n}",
+    "output": "1500.0\n1200.0\n1200.0",
+    "logic": "1) Start balance=1000.0. 2) deposit(500): 500>0, balance=1000+500=1500.0. 3) withdraw(300): positive and <= balance, balance=1500-300=1200.0. 4) deposit(-200): amt>0 fails, ignored — a negative deposit cannot drain the account; balance stays 1200.0. Trap: every money method validates before touching the private balance."
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Insufficient funds rejected",
+    "diff": "Medium",
+    "code": "class BankAccount {\n    private double balance;\n    BankAccount(double balance) { this.balance = balance; }\n    boolean withdraw(double amt) {\n        if (amt <= 0 || amt > balance) {\n            System.out.println(\"Rejected: \" + amt);\n            return false;\n        }\n        balance -= amt;\n        return true;\n    }\n    double getBalance() { return balance; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount acc = new BankAccount(500);\n        System.out.println(acc.withdraw(700));\n        System.out.println(acc.getBalance());\n        System.out.println(acc.withdraw(500));\n        System.out.println(acc.getBalance());\n        System.out.println(acc.withdraw(1));\n    }\n}",
+    "output": "Rejected: 700.0\nfalse\n500.0\ntrue\n0.0\nRejected: 1.0\nfalse",
+    "logic": "1) balance=500. withdraw(700): 700>500, prints Rejected: 700.0, returns false, balance unchanged 500.0. 2) withdraw(500): amt<=balance (500<=500) allowed, balance=0.0, returns true — emptying the account exactly is legal. 3) withdraw(1): 1>0 balance, rejected, false. Trap: the condition is amt>balance rejects, so amt==balance succeeds; off-by-one here would block full withdrawal."
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Static interest rate shared by all",
+    "diff": "Medium",
+    "code": "class BankAccount {\n    private double balance;\n    static double rate = 5.0;\n    BankAccount(double balance) { this.balance = balance; }\n    double interest() { return balance * rate / 100; }\n    double getBalance() { return balance; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount a = new BankAccount(10000);\n        BankAccount b = new BankAccount(20000);\n        System.out.println(a.interest());\n        BankAccount.rate = 10.0;\n        System.out.println(a.interest());\n        System.out.println(b.interest());\n    }\n}",
+    "output": "500.0\n1000.0\n2000.0",
+    "logic": "1) rate is static: one value 5.0 shared by every account. a.interest()=10000*5/100=500.0. 2) BankAccount.rate=10.0 changes the single shared rate. 3) Now a.interest()=10000*10/100=1000.0 and b.interest()=20000*10/100=2000.0 — b was never touched, yet its interest doubled. Trap: changing a static field affects all existing and future objects instantly."
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Transfer between accounts, auto account numbers",
+    "diff": "Hard",
+    "code": "class BankAccount {\n    private static int nextId = 1001;\n    private int id;\n    private double balance;\n    BankAccount(double balance) {\n        this.id = nextId++;\n        this.balance = balance;\n    }\n    boolean transferTo(BankAccount other, double amt) {\n        if (amt <= 0 || amt > balance) return false;\n        this.balance -= amt;\n        other.balance += amt;\n        return true;\n    }\n    int getId() { return id; }\n    double getBalance() { return balance; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount a = new BankAccount(1000);\n        BankAccount b = new BankAccount(200);\n        System.out.println(a.getId() + \" \" + b.getId());\n        System.out.println(a.transferTo(b, 400));\n        System.out.println(a.getBalance());\n        System.out.println(b.getBalance());\n        System.out.println(b.transferTo(a, 9999));\n        System.out.println(a.getBalance() + b.getBalance());\n    }\n}",
+    "output": "1001 1002\ntrue\n600.0\n600.0\nfalse\n1200.0",
+    "logic": "1) Static nextId starts 1001. Creating a assigns id=1001 then nextId=1002; b gets id=1002, nextId=1003 — unique auto numbers. 2) a.transferTo(b,400): valid, a.balance=1000-400=600, b.balance=200+400=600, returns true. Note other.balance is accessible because private means class-private, not object-private — same class can touch it. 3) b.transferTo(a,9999): 9999>600, returns false, nothing moves. 4) Total money conserved: 600+600=1200, same as initial 1000+200."
+  }
+]
