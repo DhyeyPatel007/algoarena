@@ -1,0 +1,562 @@
+[
+  {
+    "topic": "Variables & Types",
+    "title": "Area and Perimeter of a Rectangle",
+    "diff": "Easy",
+    "stmt": "Task: Read the length and breadth of a rectangle and print its area and perimeter.\nInput Format: Two integers length and breadth in one line.\nOutput Format: Print 'Area: X' and 'Perimeter: Y' on separate lines.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int length = sc.nextInt();\n        int breadth = sc.nextInt();\n        int area = length * breadth;\n        int perimeter = 2 * (length + breadth);\n        System.out.println(\"Area: \" + area);\n        System.out.println(\"Perimeter: \" + perimeter);\n    }\n}\n",
+    "logic": "1. Store the two inputs in int variables length and breadth.\n2. Area formula: area = length * breadth = 5 * 3 = 15.\n3. Perimeter formula: perimeter = 2 * (length + breadth) = 2 * (5 + 3) = 2 * 8 = 16.\n4. Print both values with their labels.",
+    "sampleIn": "5 3\n",
+    "sampleOut": "Area: 15\nPerimeter: 16"
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "Swap Two Numbers Without a Third Variable",
+    "diff": "Easy",
+    "stmt": "Task: Read two integers a and b and swap their values without using a third variable.\nInput Format: Two integers a and b in one line.\nOutput Format: Print 'a = X' and 'b = Y' after swapping, on separate lines.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        a = a + b;\n        b = a - b;\n        a = a - b;\n        System.out.println(\"a = \" + a);\n        System.out.println(\"b = \" + b);\n    }\n}\n",
+    "logic": "1. Start: a = 10, b = 20.\n2. a = a + b = 10 + 20 = 30. Now a holds the sum.\n3. b = a - b = 30 - 20 = 10. Now b holds the old a.\n4. a = a - b = 30 - 10 = 20. Now a holds the old b.\n5. Print a = 20 and b = 10. No third variable was used.",
+    "sampleIn": "10 20\n",
+    "sampleOut": "a = 20\nb = 10"
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "Simple Interest",
+    "diff": "Easy",
+    "stmt": "Task: Read principal, rate of interest and time, and print the simple interest.\nInput Format: Three numbers: principal, rate and time.\nOutput Format: Print 'Simple Interest: X' with X rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double principal = sc.nextDouble();\n        double rate = sc.nextDouble();\n        double time = sc.nextDouble();\n        double interest = principal * rate * time / 100;\n        System.out.printf(\"Simple Interest: %.2f%n\", interest);\n    }\n}\n",
+    "logic": "1. Use double variables because money and rate can have decimals.\n2. Formula: interest = principal * rate * time / 100.\n3. Substitute: 10000 * 5 * 2 / 100 = 100000 / 100 = 1000.\n4. Print with %.2f so it shows 1000.00.",
+    "sampleIn": "10000 5 2\n",
+    "sampleOut": "Simple Interest: 1000.00"
+  },
+  {
+    "topic": "Variables & Types",
+    "title": "Celsius to Fahrenheit",
+    "diff": "Easy",
+    "stmt": "Task: Read a temperature in Celsius and convert it to Fahrenheit.\nInput Format: One number, the Celsius temperature.\nOutput Format: Print 'Fahrenheit: X' with X rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double celsius = sc.nextDouble();\n        double fahrenheit = celsius * 9 / 5 + 32;\n        System.out.printf(\"Fahrenheit: %.2f%n\", fahrenheit);\n    }\n}\n",
+    "logic": "1. Store the input in a double variable celsius.\n2. Formula: fahrenheit = celsius * 9 / 5 + 32.\n3. Substitute: 100 * 9 / 5 + 32 = 900 / 5 + 32 = 180 + 32 = 212.\n4. Print with %.2f so it shows 212.00. Writing 9.0/5.0 also works; here celsius is double so the division is not integer division.",
+    "sampleIn": "100\n",
+    "sampleOut": "Fahrenheit: 212.00"
+  },
+  {
+    "topic": "Operators",
+    "title": "Arithmetic Operations",
+    "diff": "Easy",
+    "stmt": "Task: Read two integers a and b (b is not zero) and print their sum, difference, product, quotient and remainder.\nInput Format: Two integers a and b in one line.\nOutput Format: Print Sum, Difference, Product, Quotient and Remainder, each on its own line with a label.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"Sum: \" + (a + b));\n        System.out.println(\"Difference: \" + (a - b));\n        System.out.println(\"Product: \" + (a * b));\n        System.out.println(\"Quotient: \" + (a / b));\n        System.out.println(\"Remainder: \" + (a % b));\n    }\n}\n",
+    "logic": "1. a = 20, b = 6.\n2. Sum = 20 + 6 = 26. Difference = 20 - 6 = 14. Product = 20 * 6 = 120.\n3. Quotient = 20 / 6 = 3 because int division drops the decimal part.\n4. Remainder = 20 % 6 = 2 because 6 * 3 = 18 and 20 - 18 = 2.",
+    "sampleIn": "20 6\n",
+    "sampleOut": "Sum: 26\nDifference: 14\nProduct: 120\nQuotient: 3\nRemainder: 2"
+  },
+  {
+    "topic": "Operators",
+    "title": "Bitwise Operations",
+    "diff": "Medium",
+    "stmt": "Task: Read two integers a and b and print a & b, a | b, a ^ b, a << 1 and a >> 1.\nInput Format: Two integers a and b in one line.\nOutput Format: Print AND, OR, XOR, Left Shift and Right Shift, each on its own line with a label.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"AND: \" + (a & b));\n        System.out.println(\"OR: \" + (a | b));\n        System.out.println(\"XOR: \" + (a ^ b));\n        System.out.println(\"Left Shift: \" + (a << 1));\n        System.out.println(\"Right Shift: \" + (a >> 1));\n    }\n}\n",
+    "logic": "1. Write in binary: a = 5 = 101, b = 3 = 011.\n2. AND (both 1): 101 & 011 = 001 = 1.\n3. OR (any 1): 101 | 011 = 111 = 7.\n4. XOR (different bits): 101 ^ 011 = 110 = 6.\n5. Left shift a << 1 multiplies by 2: 5 * 2 = 10. Right shift a >> 1 divides by 2: 5 / 2 = 2.",
+    "sampleIn": "5 3\n",
+    "sampleOut": "AND: 1\nOR: 7\nXOR: 6\nLeft Shift: 10\nRight Shift: 2"
+  },
+  {
+    "topic": "Operators",
+    "title": "Sum of Digits Using / and %",
+    "diff": "Easy",
+    "stmt": "Task: Read a three-digit number and print the sum of its digits using only / and % operators.\nInput Format: One three-digit integer.\nOutput Format: Print 'Sum of Digits: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int ones = n % 10;\n        int tens = (n / 10) % 10;\n        int hundreds = n / 100;\n        int sum = ones + tens + hundreds;\n        System.out.println(\"Sum of Digits: \" + sum);\n    }\n}\n",
+    "logic": "1. n = 456. The % 10 operator gives the last digit.\n2. ones = 456 % 10 = 6.\n3. tens = (456 / 10) % 10 = 45 % 10 = 5. Integer division removes the last digit first.\n4. hundreds = 456 / 100 = 4.\n5. sum = 6 + 5 + 4 = 15.",
+    "sampleIn": "456\n",
+    "sampleOut": "Sum of Digits: 15"
+  },
+  {
+    "topic": "Operators",
+    "title": "Pre and Post Increment and Decrement",
+    "diff": "Medium",
+    "stmt": "Task: Read an integer a and show the effect of ++a, a++, --a and a-- step by step.\nInput Format: One integer a.\nOutput Format: Print Pre-increment, Post-increment, After post-increment, Pre-decrement, Post-decrement and Final value, each on its own line.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        System.out.println(\"Pre-increment: \" + (++a));\n        System.out.println(\"Post-increment: \" + (a++));\n        System.out.println(\"After post-increment: \" + a);\n        System.out.println(\"Pre-decrement: \" + (--a));\n        System.out.println(\"Post-decrement: \" + (a--));\n        System.out.println(\"Final: \" + a);\n    }\n}\n",
+    "logic": "1. Start a = 5. Pre-increment ++a changes first, then prints: a = 6, prints 6.\n2. Post-increment a++ prints first, then changes: prints 6, then a = 7.\n3. After post-increment, a is 7.\n4. Pre-decrement --a changes first: a = 6, prints 6.\n5. Post-decrement a-- prints first: prints 6, then a = 5.\n6. Final value of a is 5. Rule: operator before variable = change then use; after variable = use then change.",
+    "sampleIn": "5\n",
+    "sampleOut": "Pre-increment: 6\nPost-increment: 6\nAfter post-increment: 7\nPre-decrement: 6\nPost-decrement: 6\nFinal: 5"
+  },
+  {
+    "topic": "If-Else",
+    "title": "Largest of Three Numbers",
+    "diff": "Easy",
+    "stmt": "Task: Read three integers and print the largest one.\nInput Format: Three integers in one line.\nOutput Format: Print 'Largest: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n        int largest;\n        if (a >= b && a >= c) {\n            largest = a;\n        } else if (b >= a && b >= c) {\n            largest = b;\n        } else {\n            largest = c;\n        }\n        System.out.println(\"Largest: \" + largest);\n    }\n}\n",
+    "logic": "1. a = 12, b = 25, c = 18.\n2. Check a: 12 >= 25 is false, so a is not the largest.\n3. Check b: 25 >= 12 is true and 25 >= 18 is true, so largest = b = 25.\n4. The else part (largest = c) runs only when both checks fail.\n5. Print Largest: 25.",
+    "sampleIn": "12 25 18\n",
+    "sampleOut": "Largest: 25"
+  },
+  {
+    "topic": "If-Else",
+    "title": "Leap Year Check",
+    "diff": "Easy",
+    "stmt": "Task: Read a year and check whether it is a leap year.\nInput Format: One integer year.\nOutput Format: Print 'Leap Year' or 'Not a Leap Year'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int year = sc.nextInt();\n        if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {\n            System.out.println(\"Leap Year\");\n        } else {\n            System.out.println(\"Not a Leap Year\");\n        }\n    }\n}\n",
+    "logic": "1. A year is leap if divisible by 400, OR divisible by 4 but not by 100.\n2. year = 2024. 2024 % 400 = 24, not 0.\n3. 2024 % 4 = 0 and 2024 % 100 = 24, not 0. Second condition is true.\n4. So print Leap Year. Remember 1900 fails (divisible by 100, not 400) but 2000 passes.",
+    "sampleIn": "2024\n",
+    "sampleOut": "Leap Year"
+  },
+  {
+    "topic": "If-Else",
+    "title": "Grade Calculator",
+    "diff": "Easy",
+    "stmt": "Task: Read marks out of 100 and print the grade: 90 or above A, 80 or above B, 70 or above C, 60 or above D, otherwise F.\nInput Format: One integer marks.\nOutput Format: Print 'Grade: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int marks = sc.nextInt();\n        char grade;\n        if (marks >= 90) {\n            grade = 'A';\n        } else if (marks >= 80) {\n            grade = 'B';\n        } else if (marks >= 70) {\n            grade = 'C';\n        } else if (marks >= 60) {\n            grade = 'D';\n        } else {\n            grade = 'F';\n        }\n        System.out.println(\"Grade: \" + grade);\n    }\n}\n",
+    "logic": "1. Check from the highest band downwards, so the first true condition is the correct grade.\n2. marks = 85. 85 >= 90 is false.\n3. 85 >= 80 is true, so grade = 'B' and the remaining else-if blocks are skipped.\n4. Print Grade: B.",
+    "sampleIn": "85\n",
+    "sampleOut": "Grade: B"
+  },
+  {
+    "topic": "If-Else",
+    "title": "Valid Triangle Check",
+    "diff": "Easy",
+    "stmt": "Task: Read three sides of a triangle and check whether they can form a valid triangle.\nInput Format: Three integers, the sides.\nOutput Format: Print 'Valid Triangle' or 'Invalid Triangle'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n        if (a + b > c && b + c > a && a + c > b) {\n            System.out.println(\"Valid Triangle\");\n        } else {\n            System.out.println(\"Invalid Triangle\");\n        }\n    }\n}\n",
+    "logic": "1. Rule: sum of any two sides must be greater than the third side.\n2. Sides are 3, 4, 5. Check 3 + 4 = 7 > 5, true.\n3. Check 4 + 5 = 9 > 3, true. Check 3 + 5 = 8 > 4, true.\n4. All three conditions joined by && are true, so print Valid Triangle.",
+    "sampleIn": "3 4 5\n",
+    "sampleOut": "Valid Triangle"
+  },
+  {
+    "topic": "Switch",
+    "title": "Day of the Week",
+    "diff": "Easy",
+    "stmt": "Task: Read a number from 1 to 7 and print the day name, where 1 is Monday and 7 is Sunday.\nInput Format: One integer from 1 to 7.\nOutput Format: Print the day name. Print 'Invalid Day' for any other number.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int day = sc.nextInt();\n        switch (day) {\n            case 1: System.out.println(\"Monday\"); break;\n            case 2: System.out.println(\"Tuesday\"); break;\n            case 3: System.out.println(\"Wednesday\"); break;\n            case 4: System.out.println(\"Thursday\"); break;\n            case 5: System.out.println(\"Friday\"); break;\n            case 6: System.out.println(\"Saturday\"); break;\n            case 7: System.out.println(\"Sunday\"); break;\n            default: System.out.println(\"Invalid Day\");\n        }\n    }\n}\n",
+    "logic": "1. switch compares day with each case value.\n2. day = 3 matches case 3, so Wednesday is printed.\n3. break exits the switch; without break, execution would fall through into case 4, 5 and so on.\n4. default runs when no case matches.",
+    "sampleIn": "3\n",
+    "sampleOut": "Wednesday"
+  },
+  {
+    "topic": "Switch",
+    "title": "Simple Calculator Using Switch",
+    "diff": "Easy",
+    "stmt": "Task: Read two integers and an operator (+, -, *, /) and print the result of the operation.\nInput Format: Two integers and one operator character, separated by spaces.\nOutput Format: Print 'Result: X'. Division is integer division.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        char op = sc.next().charAt(0);\n        int result = 0;\n        switch (op) {\n            case '+': result = a + b; break;\n            case '-': result = a - b; break;\n            case '*': result = a * b; break;\n            case '/': result = a / b; break;\n            default: System.out.println(\"Invalid Operator\"); return;\n        }\n        System.out.println(\"Result: \" + result);\n    }\n}\n",
+    "logic": "1. Read a = 10, b = 5 and op = '+' as a char using sc.next().charAt(0).\n2. switch (op) matches case '+', so result = 10 + 5 = 15.\n3. break stops fall-through to the other cases.\n4. Print Result: 15.",
+    "sampleIn": "10 5 +\n",
+    "sampleOut": "Result: 15"
+  },
+  {
+    "topic": "Switch",
+    "title": "Vowel or Consonant Using Switch",
+    "diff": "Easy",
+    "stmt": "Task: Read a letter and check whether it is a vowel or a consonant using switch.\nInput Format: One letter.\nOutput Format: Print 'Vowel' or 'Consonant'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        char ch = Character.toLowerCase(sc.next().charAt(0));\n        switch (ch) {\n            case 'a':\n            case 'e':\n            case 'i':\n            case 'o':\n            case 'u':\n                System.out.println(\"Vowel\");\n                break;\n            default:\n                System.out.println(\"Consonant\");\n        }\n    }\n}\n",
+    "logic": "1. Convert the letter to lowercase first so 'A' and 'a' both work.\n2. ch = 'a' matches case 'a'. There is no break or statement after case 'a', 'e', 'i', 'o', so all five vowel cases fall through to the same print statement.\n3. Print Vowel. Any other letter reaches default and prints Consonant.",
+    "sampleIn": "a\n",
+    "sampleOut": "Vowel"
+  },
+  {
+    "topic": "Switch",
+    "title": "Number of Days in a Month",
+    "diff": "Medium",
+    "stmt": "Task: Read a month number from 1 to 12 and print the number of days in that month in a non-leap year.\nInput Format: One integer month from 1 to 12.\nOutput Format: Print 'Days: X'. Print 'Invalid Month' for any other number.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int month = sc.nextInt();\n        int days;\n        switch (month) {\n            case 1: case 3: case 5: case 7: case 8: case 10: case 12:\n                days = 31;\n                break;\n            case 4: case 6: case 9: case 11:\n                days = 30;\n                break;\n            case 2:\n                days = 28;\n                break;\n            default:\n                System.out.println(\"Invalid Month\");\n                return;\n        }\n        System.out.println(\"Days: \" + days);\n    }\n}\n",
+    "logic": "1. Group months with the same days using fall-through cases with no statements between them.\n2. Months 1,3,5,7,8,10,12 share days = 31. Months 4,6,9,11 share days = 30.\n3. month = 2 matches case 2, so days = 28 (non-leap year).\n4. Print Days: 28.",
+    "sampleIn": "2\n",
+    "sampleOut": "Days: 28"
+  },
+  {
+    "topic": "Loops",
+    "title": "Sum of First N Natural Numbers",
+    "diff": "Easy",
+    "stmt": "Task: Read N and print the sum of the first N natural numbers using a loop.\nInput Format: One integer N.\nOutput Format: Print 'Sum: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            sum = sum + i;\n        }\n        System.out.println(\"Sum: \" + sum);\n    }\n}\n",
+    "logic": "1. Start sum = 0. The loop runs i from 1 to n = 5.\n2. Trace: i = 1, sum = 0 + 1 = 1. i = 2, sum = 1 + 2 = 3. i = 3, sum = 3 + 3 = 6.\n3. i = 4, sum = 6 + 4 = 10. i = 5, sum = 10 + 5 = 15.\n4. i becomes 6, condition i <= 5 fails, loop ends. Print Sum: 15. Check with formula n(n+1)/2 = 5*6/2 = 15.",
+    "sampleIn": "5\n",
+    "sampleOut": "Sum: 15"
+  },
+  {
+    "topic": "Loops",
+    "title": "Factorial of a Number",
+    "diff": "Easy",
+    "stmt": "Task: Read N and print its factorial N! using a loop.\nInput Format: One integer N.\nOutput Format: Print 'Factorial: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int fact = 1;\n        for (int i = 1; i <= n; i++) {\n            fact = fact * i;\n        }\n        System.out.println(\"Factorial: \" + fact);\n    }\n}\n",
+    "logic": "1. Start fact = 1 (not 0, because anything multiplied by 0 stays 0). Loop i from 1 to 5.\n2. Trace: i = 1, fact = 1 * 1 = 1. i = 2, fact = 1 * 2 = 2. i = 3, fact = 2 * 3 = 6.\n3. i = 4, fact = 6 * 4 = 24. i = 5, fact = 24 * 5 = 120.\n4. Print Factorial: 120, which is 1*2*3*4*5.",
+    "sampleIn": "5\n",
+    "sampleOut": "Factorial: 120"
+  },
+  {
+    "topic": "Loops",
+    "title": "Reverse a Number",
+    "diff": "Easy",
+    "stmt": "Task: Read an integer and print its reverse using a while loop.\nInput Format: One integer.\nOutput Format: Print 'Reverse: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int rev = 0;\n        while (n > 0) {\n            int digit = n % 10;\n            rev = rev * 10 + digit;\n            n = n / 10;\n        }\n        System.out.println(\"Reverse: \" + rev);\n    }\n}\n",
+    "logic": "1. Start rev = 0, n = 1234. Each round takes the last digit with n % 10 and removes it with n / 10.\n2. Trace: digit = 4, rev = 0*10 + 4 = 4, n = 123. digit = 3, rev = 4*10 + 3 = 43, n = 12.\n3. digit = 2, rev = 43*10 + 2 = 432, n = 1. digit = 1, rev = 432*10 + 1 = 4321, n = 0.\n4. n is 0 so the loop stops. Print Reverse: 4321. Multiplying rev by 10 shifts its digits left to make room for the new digit.",
+    "sampleIn": "1234\n",
+    "sampleOut": "Reverse: 4321"
+  },
+  {
+    "topic": "Loops",
+    "title": "Prime Number Check",
+    "diff": "Medium",
+    "stmt": "Task: Read an integer and check whether it is a prime number.\nInput Format: One integer.\nOutput Format: Print 'Prime' or 'Not Prime'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        boolean isPrime = true;\n        if (n < 2) {\n            isPrime = false;\n        }\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                isPrime = false;\n                break;\n            }\n        }\n        if (isPrime) {\n            System.out.println(\"Prime\");\n        } else {\n            System.out.println(\"Not Prime\");\n        }\n    }\n}\n",
+    "logic": "1. A prime has no divisor except 1 and itself. Numbers below 2 are not prime.\n2. Only check i while i * i <= n, because if n = p * q then one factor is at most sqrt(n). For n = 29, i goes 2, 3, 4, 5 (5*5 = 25 <= 29, but 6*6 = 36 > 29).\n3. Trace: 29 % 2 = 1, 29 % 3 = 2, 29 % 4 = 1, 29 % 5 = 4. No remainder is 0, so isPrime stays true.\n4. Print Prime.",
+    "sampleIn": "29\n",
+    "sampleOut": "Prime"
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Student Class and Object",
+    "diff": "Easy",
+    "stmt": "Task: Create a Student class with name, roll number and marks, and a display() method. Read the values, create an object and display them.\nInput Format: Name in the first line, roll number and marks in the second line.\nOutput Format: Print Name, Roll and Marks, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Student {\n    String name;\n    int roll;\n    int marks;\n    void display() {\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Roll: \" + roll);\n        System.out.println(\"Marks: \" + marks);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Student s = new Student();\n        s.name = sc.nextLine();\n        s.roll = sc.nextInt();\n        s.marks = sc.nextInt();\n        s.display();\n    }\n}\n",
+    "logic": "1. The class Student is a blueprint: fields name, roll, marks and method display().\n2. new Student() creates one object s. Values are stored in the object using dot operator: s.name, s.roll, s.marks.\n3. s.display() runs the method on this object, so it prints Asha, 101 and 92.\n4. Each object keeps its own copy of the fields.",
+    "sampleIn": "Asha\n101 92\n",
+    "sampleOut": "Name: Asha\nRoll: 101\nMarks: 92"
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Rectangle Class with Area and Perimeter Methods",
+    "diff": "Easy",
+    "stmt": "Task: Create a Rectangle class with length and breadth fields and area() and perimeter() methods. Read the values and print both results.\nInput Format: Two integers length and breadth in one line.\nOutput Format: Print 'Area: X' and 'Perimeter: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Rectangle {\n    int length;\n    int breadth;\n    int area() {\n        return length * breadth;\n    }\n    int perimeter() {\n        return 2 * (length + breadth);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Rectangle r = new Rectangle();\n        r.length = sc.nextInt();\n        r.breadth = sc.nextInt();\n        System.out.println(\"Area: \" + r.area());\n        System.out.println(\"Perimeter: \" + r.perimeter());\n    }\n}\n",
+    "logic": "1. Create object r and set r.length = 5, r.breadth = 3.\n2. r.area() returns length * breadth = 5 * 3 = 15 using this object's fields.\n3. r.perimeter() returns 2 * (5 + 3) = 16.\n4. Methods return a value, so main prints the returned results.",
+    "sampleIn": "5 3\n",
+    "sampleOut": "Area: 15\nPerimeter: 16"
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Employee Class with Annual Salary",
+    "diff": "Easy",
+    "stmt": "Task: Create an Employee class with name and monthly salary, and a method annualSalary(). Read the values and print the name, monthly salary and annual salary.\nInput Format: Name in the first line, monthly salary in the second line.\nOutput Format: Print Name, Monthly Salary and Annual Salary, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Employee {\n    String name;\n    int salary;\n    int annualSalary() {\n        return salary * 12;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Employee e = new Employee();\n        e.name = sc.nextLine();\n        e.salary = sc.nextInt();\n        System.out.println(\"Name: \" + e.name);\n        System.out.println(\"Monthly Salary: \" + e.salary);\n        System.out.println(\"Annual Salary: \" + e.annualSalary());\n    }\n}\n",
+    "logic": "1. Create object e, set e.name = Ravi and e.salary = 50000.\n2. e.annualSalary() computes salary * 12 = 50000 * 12 = 600000.\n3. Print name, monthly salary and the returned annual salary.",
+    "sampleIn": "Ravi\n50000\n",
+    "sampleOut": "Name: Ravi\nMonthly Salary: 50000\nAnnual Salary: 600000"
+  },
+  {
+    "topic": "Classes & Objects",
+    "title": "Circle Class with Area and Circumference",
+    "diff": "Easy",
+    "stmt": "Task: Create a Circle class with a radius field and area() and circumference() methods. Read the radius and print both results.\nInput Format: One number, the radius.\nOutput Format: Print 'Area: X' and 'Circumference: Y' with values rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\nclass Circle {\n    double radius;\n    double area() {\n        return Math.PI * radius * radius;\n    }\n    double circumference() {\n        return 2 * Math.PI * radius;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Circle c = new Circle();\n        c.radius = sc.nextDouble();\n        System.out.printf(\"Area: %.2f%n\", c.area());\n        System.out.printf(\"Circumference: %.2f%n\", c.circumference());\n    }\n}\n",
+    "logic": "1. Create object c and set c.radius = 7.\n2. area() = PI * r * r = 3.14159 * 7 * 7 = 153.938..., printed as 153.94 with %.2f.\n3. circumference() = 2 * PI * r = 2 * 3.14159 * 7 = 43.982..., printed as 43.98.\n4. Math.PI gives the value of pi; radius is double so results keep decimals.",
+    "sampleIn": "7\n",
+    "sampleOut": "Area: 153.94\nCircumference: 43.98"
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Student Parameterized Constructor Using this",
+    "diff": "Easy",
+    "stmt": "Task: Create a Student class whose parameterized constructor takes name, roll and marks and assigns them using this. Read the values, create the object and display them.\nInput Format: Name in the first line, roll number and marks in the second line.\nOutput Format: Print Name, Roll and Marks, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Student {\n    String name;\n    int roll;\n    int marks;\n    Student(String name, int roll, int marks) {\n        this.name = name;\n        this.roll = roll;\n        this.marks = marks;\n    }\n    void display() {\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Roll: \" + roll);\n        System.out.println(\"Marks: \" + marks);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        int roll = sc.nextInt();\n        int marks = sc.nextInt();\n        Student s = new Student(name, roll, marks);\n        s.display();\n    }\n}\n",
+    "logic": "1. A constructor has the same name as the class and no return type. It runs automatically when new Student(...) is called.\n2. Parameter names match field names, so this.name means the object's field and name means the parameter.\n3. this.name = name copies Asha into the object; similarly roll = 101 and marks = 92.\n4. display() then prints the stored values.",
+    "sampleIn": "Asha\n101 92\n",
+    "sampleOut": "Name: Asha\nRoll: 101\nMarks: 92"
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Rectangle Constructor",
+    "diff": "Easy",
+    "stmt": "Task: Create a Rectangle class whose constructor takes length and breadth using this, with area() and perimeter() methods. Read the values and print both results.\nInput Format: Two integers length and breadth in one line.\nOutput Format: Print 'Area: X' and 'Perimeter: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Rectangle {\n    int length;\n    int breadth;\n    Rectangle(int length, int breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n    int area() {\n        return length * breadth;\n    }\n    int perimeter() {\n        return 2 * (length + breadth);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int length = sc.nextInt();\n        int breadth = sc.nextInt();\n        Rectangle r = new Rectangle(length, breadth);\n        System.out.println(\"Area: \" + r.area());\n        System.out.println(\"Perimeter: \" + r.perimeter());\n    }\n}\n",
+    "logic": "1. new Rectangle(5, 3) calls the constructor with length = 5, breadth = 3.\n2. this.length = length stores 5 in the object; this.breadth = breadth stores 3.\n3. area() = 5 * 3 = 15. perimeter() = 2 * (5 + 3) = 16.\n4. The object is ready to use immediately after creation, no separate assignment needed.",
+    "sampleIn": "5 3\n",
+    "sampleOut": "Area: 15\nPerimeter: 16"
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Box Volume and Surface Area",
+    "diff": "Easy",
+    "stmt": "Task: Create a Box class whose constructor takes length, width and height using this, with volume() and surfaceArea() methods. Read the values and print both results.\nInput Format: Three integers length, width and height in one line.\nOutput Format: Print 'Volume: X' and 'Surface Area: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Box {\n    int length;\n    int width;\n    int height;\n    Box(int length, int width, int height) {\n        this.length = length;\n        this.width = width;\n        this.height = height;\n    }\n    int volume() {\n        return length * width * height;\n    }\n    int surfaceArea() {\n        return 2 * (length * width + length * height + width * height);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Box b = new Box(sc.nextInt(), sc.nextInt(), sc.nextInt());\n        System.out.println(\"Volume: \" + b.volume());\n        System.out.println(\"Surface Area: \" + b.surfaceArea());\n    }\n}\n",
+    "logic": "1. Constructor stores length = 2, width = 3, height = 4 using this for each field.\n2. volume() = 2 * 3 * 4 = 24.\n3. surfaceArea() = 2 * (2*3 + 2*4 + 3*4) = 2 * (6 + 8 + 12) = 2 * 26 = 52.\n4. Print both returned values.",
+    "sampleIn": "2 3 4\n",
+    "sampleOut": "Volume: 24\nSurface Area: 52"
+  },
+  {
+    "topic": "Constructors & this",
+    "title": "Book with Overloaded Constructors",
+    "diff": "Medium",
+    "stmt": "Task: Create a Book class with a default constructor (title Unknown, 0 pages) and a parameterized constructor using this. Read a title and pages, create one object with each constructor and print both.\nInput Format: Title in the first line, number of pages in the second line.\nOutput Format: Print 'Default: TITLE - P pages' and 'Parameterized: TITLE - P pages' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Book {\n    String title;\n    int pages;\n    Book() {\n        this.title = \"Unknown\";\n        this.pages = 0;\n    }\n    Book(String title, int pages) {\n        this.title = title;\n        this.pages = pages;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String title = sc.nextLine();\n        int pages = sc.nextInt();\n        Book b1 = new Book();\n        Book b2 = new Book(title, pages);\n        System.out.println(\"Default: \" + b1.title + \" - \" + b1.pages + \" pages\");\n        System.out.println(\"Parameterized: \" + b2.title + \" - \" + b2.pages + \" pages\");\n    }\n}\n",
+    "logic": "1. Constructor overloading means two constructors with different parameter lists in the same class.\n2. new Book() with no arguments calls the default constructor: title = Unknown, pages = 0.\n3. new Book(title, pages) calls the parameterized constructor: this.title = Java Basics, this.pages = 350.\n4. Java picks the constructor by matching the number and type of arguments.",
+    "sampleIn": "Java Basics\n350\n",
+    "sampleOut": "Default: Unknown - 0 pages\nParameterized: Java Basics - 350 pages"
+  },
+  {
+    "topic": "Strings",
+    "title": "Reverse a String",
+    "diff": "Easy",
+    "stmt": "Task: Read a string and print its reverse.\nInput Format: One line containing the string.\nOutput Format: Print the reversed string.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        String rev = \"\";\n        for (int i = s.length() - 1; i >= 0; i--) {\n            rev = rev + s.charAt(i);\n        }\n        System.out.println(rev);\n    }\n}\n",
+    "logic": "1. s = hello, length = 5, valid indexes 0 to 4. Start i at length - 1 = 4, the last character.\n2. Trace: i = 4, charAt = o, rev = o. i = 3, charAt = l, rev = ol. i = 2, charAt = l, rev = oll.\n3. i = 1, charAt = e, rev = olle. i = 0, charAt = h, rev = olleh.\n4. i becomes -1, loop ends. Print olleh.",
+    "sampleIn": "hello\n",
+    "sampleOut": "olleh"
+  },
+  {
+    "topic": "Strings",
+    "title": "Palindrome String Check",
+    "diff": "Easy",
+    "stmt": "Task: Read a string and check whether it is a palindrome (reads the same forwards and backwards).\nInput Format: One line containing the string.\nOutput Format: Print 'Palindrome' or 'Not Palindrome'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        int left = 0;\n        int right = s.length() - 1;\n        boolean isPalindrome = true;\n        while (left < right) {\n            if (s.charAt(left) != s.charAt(right)) {\n                isPalindrome = false;\n                break;\n            }\n            left++;\n            right--;\n        }\n        if (isPalindrome) {\n            System.out.println(\"Palindrome\");\n        } else {\n            System.out.println(\"Not Palindrome\");\n        }\n    }\n}\n",
+    "logic": "1. Use two pointers: left at index 0, right at the last index. s = madam, left = 0, right = 4.\n2. Trace: charAt(0) = m and charAt(4) = m, equal, so left = 1, right = 3.\n3. charAt(1) = a and charAt(3) = a, equal, so left = 2, right = 2.\n4. left < right is false, loop ends, no mismatch found. Print Palindrome.",
+    "sampleIn": "madam\n",
+    "sampleOut": "Palindrome"
+  },
+  {
+    "topic": "Strings",
+    "title": "Count Vowels and Consonants",
+    "diff": "Easy",
+    "stmt": "Task: Read a string and count its vowels and consonants. Ignore spaces.\nInput Format: One line containing the string.\nOutput Format: Print 'Vowels: X' and 'Consonants: Y' on separate lines.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toLowerCase();\n        int vowels = 0;\n        int consonants = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char ch = s.charAt(i);\n            if (ch >= 'a' && ch <= 'z') {\n                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\n                    vowels++;\n                } else {\n                    consonants++;\n                }\n            }\n        }\n        System.out.println(\"Vowels: \" + vowels);\n        System.out.println(\"Consonants: \" + consonants);\n    }\n}\n",
+    "logic": "1. Convert to lowercase so only a to z need checking. s = hello world.\n2. Trace in order: h consonant=1, e vowel=1, l consonant=2, l consonant=3, o vowel=2, space ignored.\n3. Continue: w consonant=4, o vowel=3, r consonant=5, l consonant=6, d consonant=7.\n4. Final vowels = 3 (e, o, o) and consonants = 7 (h, l, l, w, r, l, d). Print both counts.",
+    "sampleIn": "hello world\n",
+    "sampleOut": "Vowels: 3\nConsonants: 7"
+  },
+  {
+    "topic": "Strings",
+    "title": "Anagram Check",
+    "diff": "Medium",
+    "stmt": "Task: Read two strings and check whether they are anagrams (same letters, different order). Ignore case and spaces.\nInput Format: First string in the first line, second string in the second line.\nOutput Format: Print 'Anagram' or 'Not Anagram'.",
+    "code": "import java.util.Scanner;\nimport java.util.Arrays;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s1 = sc.nextLine().toLowerCase().replace(\" \", \"\");\n        String s2 = sc.nextLine().toLowerCase().replace(\" \", \"\");\n        if (s1.length() != s2.length()) {\n            System.out.println(\"Not Anagram\");\n            return;\n        }\n        char[] a = s1.toCharArray();\n        char[] b = s2.toCharArray();\n        Arrays.sort(a);\n        Arrays.sort(b);\n        if (Arrays.equals(a, b)) {\n            System.out.println(\"Anagram\");\n        } else {\n            System.out.println(\"Not Anagram\");\n        }\n    }\n}\n",
+    "logic": "1. Remove spaces and convert both strings to lowercase. listen and silent both have length 6.\n2. Convert to char arrays and sort: listen sorts to eilnst, silent also sorts to eilnst.\n3. Arrays.equals compares element by element; both sorted arrays match.\n4. Print Anagram. If lengths differ, answer is immediately Not Anagram.",
+    "sampleIn": "listen\nsilent\n",
+    "sampleOut": "Anagram"
+  },
+  {
+    "topic": "Recursion",
+    "title": "Factorial Using Recursion",
+    "diff": "Easy",
+    "stmt": "Task: Read N and print its factorial using a recursive method.\nInput Format: One integer N.\nOutput Format: Print 'Factorial: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    static int factorial(int n) {\n        if (n == 0 || n == 1) {\n            return 1;\n        }\n        return n * factorial(n - 1);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(\"Factorial: \" + factorial(n));\n    }\n}\n",
+    "logic": "1. Base case: factorial(0) and factorial(1) return 1, which stops the recursion.\n2. Calls go down: factorial(5) = 5 * factorial(4), factorial(4) = 4 * factorial(3), factorial(3) = 3 * factorial(2), factorial(2) = 2 * factorial(1), factorial(1) = 1.\n3. Results multiply back up: factorial(2) = 2*1 = 2, factorial(3) = 3*2 = 6, factorial(4) = 4*6 = 24, factorial(5) = 5*24 = 120.\n4. Print Factorial: 120.",
+    "sampleIn": "5\n",
+    "sampleOut": "Factorial: 120"
+  },
+  {
+    "topic": "Recursion",
+    "title": "Fibonacci Number Using Recursion",
+    "diff": "Medium",
+    "stmt": "Task: Read N and print the Nth Fibonacci number, where fib(0) = 0 and fib(1) = 1, using recursion.\nInput Format: One integer N.\nOutput Format: Print 'Fibonacci: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    static int fib(int n) {\n        if (n == 0) {\n            return 0;\n        }\n        if (n == 1) {\n            return 1;\n        }\n        return fib(n - 1) + fib(n - 2);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(\"Fibonacci: \" + fib(n));\n    }\n}\n",
+    "logic": "1. Base cases: fib(0) = 0 and fib(1) = 1.\n2. Every other value is the sum of the previous two: fib(n) = fib(n-1) + fib(n-2).\n3. Build up: fib(2) = fib(1)+fib(0) = 1+0 = 1. fib(3) = fib(2)+fib(1) = 1+1 = 2. fib(4) = 2+1 = 3. fib(5) = 3+2 = 5.\n4. fib(6) = fib(5) + fib(4) = 5 + 3 = 8. Print Fibonacci: 8. Series check: 0, 1, 1, 2, 3, 5, 8.",
+    "sampleIn": "6\n",
+    "sampleOut": "Fibonacci: 8"
+  },
+  {
+    "topic": "Recursion",
+    "title": "Sum of Digits Using Recursion",
+    "diff": "Easy",
+    "stmt": "Task: Read a positive integer and print the sum of its digits using recursion.\nInput Format: One positive integer.\nOutput Format: Print 'Sum of Digits: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    static int sumDigits(int n) {\n        if (n == 0) {\n            return 0;\n        }\n        return n % 10 + sumDigits(n / 10);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(\"Sum of Digits: \" + sumDigits(n));\n    }\n}\n",
+    "logic": "1. Base case: sumDigits(0) = 0, no digits left.\n2. Each call adds the last digit n % 10 and recurses on the rest n / 10.\n3. Calls: sumDigits(456) = 6 + sumDigits(45), sumDigits(45) = 5 + sumDigits(4), sumDigits(4) = 4 + sumDigits(0), sumDigits(0) = 0.\n4. Add back up: 4 + 0 = 4, 5 + 4 = 9, 6 + 9 = 15. Print Sum of Digits: 15.",
+    "sampleIn": "456\n",
+    "sampleOut": "Sum of Digits: 15"
+  },
+  {
+    "topic": "Recursion",
+    "title": "Power of a Number Using Recursion",
+    "diff": "Easy",
+    "stmt": "Task: Read base x and exponent n and print x raised to the power n using recursion.\nInput Format: Two integers x and n in one line.\nOutput Format: Print 'Power: X'.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    static int power(int x, int n) {\n        if (n == 0) {\n            return 1;\n        }\n        return x * power(x, n - 1);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int x = sc.nextInt();\n        int n = sc.nextInt();\n        System.out.println(\"Power: \" + power(x, n));\n    }\n}\n",
+    "logic": "1. Base case: any number to the power 0 is 1, so power(x, 0) returns 1.\n2. Calls go down: power(2,5) = 2 * power(2,4), power(2,4) = 2 * power(2,3), power(2,3) = 2 * power(2,2), power(2,2) = 2 * power(2,1), power(2,1) = 2 * power(2,0), power(2,0) = 1.\n3. Multiply back up: 2*1 = 2, 2*2 = 4, 2*4 = 8, 2*8 = 16, 2*16 = 32.\n4. Print Power: 32, which is 2 multiplied by itself 5 times.",
+    "sampleIn": "2 5\n",
+    "sampleOut": "Power: 32"
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Check Object Type Using instanceof",
+    "diff": "Medium",
+    "stmt": "Task: Animal is the parent of Dog and Cat. Read choice 1 for Dog or 2 for Cat, store the object in an Animal reference, use instanceof to check its real type, downcast and call its own method.\nInput Format: One integer choice, 1 or 2.\nOutput Format: For 1 print 'Dog object' and 'Dog is barking'. For 2 print 'Cat object' and 'Cat is meowing', each on its own line.",
+    "code": "import java.util.Scanner;\nclass Animal {\n}\nclass Dog extends Animal {\n    void bark() {\n        System.out.println(\"Dog is barking\");\n    }\n}\nclass Cat extends Animal {\n    void meow() {\n        System.out.println(\"Cat is meowing\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int choice = sc.nextInt();\n        Animal a;\n        if (choice == 1) {\n            a = new Dog();\n        } else {\n            a = new Cat();\n        }\n        if (a instanceof Dog) {\n            System.out.println(\"Dog object\");\n            Dog d = (Dog) a;\n            d.bark();\n        } else if (a instanceof Cat) {\n            System.out.println(\"Cat object\");\n            Cat c = (Cat) a;\n            c.meow();\n        }\n    }\n}\n",
+    "logic": "1. choice = 1, so a = new Dog(). The reference type is Animal but the actual object is Dog.\n2. a instanceof Dog asks: is the real object a Dog? It is true.\n3. bark() is not in Animal, so downcast first: Dog d = (Dog) a, then d.bark() works.\n4. instanceof check before downcasting prevents ClassCastException. Print Dog object and Dog is barking.",
+    "sampleIn": "1\n",
+    "sampleOut": "Dog object\nDog is barking"
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Traffic Light Enum",
+    "diff": "Easy",
+    "stmt": "Task: Create an enum TrafficLight with RED, YELLOW and GREEN, each storing its action. Read a light name and print its action.\nInput Format: One word: RED, YELLOW or GREEN.\nOutput Format: Print 'Action: X' where RED means Stop, YELLOW means Wait and GREEN means Go.",
+    "code": "import java.util.Scanner;\nenum TrafficLight {\n    RED(\"Stop\"),\n    YELLOW(\"Wait\"),\n    GREEN(\"Go\");\n    private String action;\n    TrafficLight(String action) {\n        this.action = action;\n    }\n    String getAction() {\n        return action;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        TrafficLight light = TrafficLight.valueOf(sc.next());\n        System.out.println(\"Action: \" + light.getAction());\n    }\n}\n",
+    "logic": "1. An enum is a fixed set of constants. Each constant here carries a value: RED(\"Stop\") passes Stop to the enum constructor.\n2. The constructor stores it in the action field of that constant.\n3. TrafficLight.valueOf(\"RED\") converts the input text into the RED constant.\n4. light.getAction() returns Stop. Print Action: Stop.",
+    "sampleIn": "RED\n",
+    "sampleOut": "Action: Stop"
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Size Enum with Price",
+    "diff": "Easy",
+    "stmt": "Task: Create an enum Size with SMALL, MEDIUM and LARGE storing prices 100, 200 and 300. Read a size name and print its price.\nInput Format: One word: SMALL, MEDIUM or LARGE.\nOutput Format: Print 'Price: X'.",
+    "code": "import java.util.Scanner;\nenum Size {\n    SMALL(100),\n    MEDIUM(200),\n    LARGE(300);\n    private int price;\n    Size(int price) {\n        this.price = price;\n    }\n    int getPrice() {\n        return price;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Size size = Size.valueOf(sc.next());\n        System.out.println(\"Price: \" + size.getPrice());\n    }\n}\n",
+    "logic": "1. Each enum constant is created once with its price: SMALL(100), MEDIUM(200), LARGE(300).\n2. The enum constructor Size(int price) stores the value in this.price.\n3. Size.valueOf(\"MEDIUM\") gives the MEDIUM constant.\n4. size.getPrice() returns 200. Print Price: 200.",
+    "sampleIn": "MEDIUM\n",
+    "sampleOut": "Price: 200"
+  },
+  {
+    "topic": "instanceof & Enum",
+    "title": "Shape Downcasting with instanceof",
+    "diff": "Medium",
+    "stmt": "Task: Shape is the parent of Circle and Rectangle. Read choice 1 followed by radius for a circle, or choice 2 followed by length and breadth for a rectangle. Store it in a Shape reference, use instanceof to identify it, downcast and print its area.\nInput Format: First line choice. Second line radius, or length and breadth.\nOutput Format: Print 'Circle Area: X' or 'Rectangle Area: X' with X rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\nclass Shape {\n}\nclass Circle extends Shape {\n    double radius;\n    Circle(double radius) {\n        this.radius = radius;\n    }\n    double area() {\n        return Math.PI * radius * radius;\n    }\n}\nclass Rectangle extends Shape {\n    double length;\n    double breadth;\n    Rectangle(double length, double breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n    double area() {\n        return length * breadth;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int choice = sc.nextInt();\n        Shape s;\n        if (choice == 1) {\n            s = new Circle(sc.nextDouble());\n        } else {\n            s = new Rectangle(sc.nextDouble(), sc.nextDouble());\n        }\n        if (s instanceof Circle) {\n            Circle c = (Circle) s;\n            System.out.printf(\"Circle Area: %.2f%n\", c.area());\n        } else if (s instanceof Rectangle) {\n            Rectangle r = (Rectangle) s;\n            System.out.printf(\"Rectangle Area: %.2f%n\", r.area());\n        }\n    }\n}\n",
+    "logic": "1. choice = 1 and radius = 5, so s = new Circle(5) stored in a Shape reference.\n2. s instanceof Circle is true, so downcast: Circle c = (Circle) s. This is needed because Shape has no area() method.\n3. c.area() = PI * 5 * 5 = 78.539..., printed as 78.54.\n4. For choice 2 the Rectangle branch runs instead and area = length * breadth.",
+    "sampleIn": "1\n5\n",
+    "sampleOut": "Circle Area: 78.54"
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Person and Student Inheritance with super",
+    "diff": "Easy",
+    "stmt": "Task: Person has name and age. Student extends Person and adds roll number, calling the parent constructor with super. Read the values and display all three.\nInput Format: Name in the first line, age and roll number in the second line.\nOutput Format: Print Name, Age and Roll, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Person {\n    String name;\n    int age;\n    Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n}\nclass Student extends Person {\n    int roll;\n    Student(String name, int age, int roll) {\n        super(name, age);\n        this.roll = roll;\n    }\n    void display() {\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Age: \" + age);\n        System.out.println(\"Roll: \" + roll);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        int age = sc.nextInt();\n        int roll = sc.nextInt();\n        Student s = new Student(name, age, roll);\n        s.display();\n    }\n}\n",
+    "logic": "1. Student extends Person, so Student inherits name and age fields.\n2. super(name, age) must be the first line of the Student constructor; it calls the Person constructor to set name = Asha and age = 20.\n3. Then this.roll = roll sets the child's own field to 101.\n4. display() can use inherited fields directly. Print Asha, 20 and 101.",
+    "sampleIn": "Asha\n20 101\n",
+    "sampleOut": "Name: Asha\nAge: 20\nRoll: 101"
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Animal and Dog Inheritance",
+    "diff": "Easy",
+    "stmt": "Task: Animal has a name and an eat() method. Dog extends Animal and adds bark(). Read the dog's name and call both methods.\nInput Format: One line containing the name.\nOutput Format: Print 'NAME is eating' and 'NAME is barking' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Animal {\n    String name;\n    Animal(String name) {\n        this.name = name;\n    }\n    void eat() {\n        System.out.println(name + \" is eating\");\n    }\n}\nclass Dog extends Animal {\n    Dog(String name) {\n        super(name);\n    }\n    void bark() {\n        System.out.println(name + \" is barking\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Dog d = new Dog(sc.nextLine());\n        d.eat();\n        d.bark();\n    }\n}\n",
+    "logic": "1. Dog extends Animal, so a Dog object gets the name field and eat() method from Animal for free.\n2. Dog constructor passes the name up with super(name), setting name = Buddy in the parent part.\n3. d.eat() uses the inherited method and prints Buddy is eating.\n4. d.bark() uses Dog's own method and prints Buddy is barking. This is code reuse through inheritance.",
+    "sampleIn": "Buddy\n",
+    "sampleOut": "Buddy is eating\nBuddy is barking"
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Employee and Manager Salary with super",
+    "diff": "Easy",
+    "stmt": "Task: Employee has name and salary. Manager extends Employee and adds bonus, calling super in its constructor. Read the values and print the name and total salary.\nInput Format: Name in the first line, salary and bonus in the second line.\nOutput Format: Print 'Name: X' and 'Total Salary: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Employee {\n    String name;\n    int salary;\n    Employee(String name, int salary) {\n        this.name = name;\n        this.salary = salary;\n    }\n}\nclass Manager extends Employee {\n    int bonus;\n    Manager(String name, int salary, int bonus) {\n        super(name, salary);\n        this.bonus = bonus;\n    }\n    int totalSalary() {\n        return salary + bonus;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        int salary = sc.nextInt();\n        int bonus = sc.nextInt();\n        Manager m = new Manager(name, salary, bonus);\n        System.out.println(\"Name: \" + m.name);\n        System.out.println(\"Total Salary: \" + m.totalSalary());\n    }\n}\n",
+    "logic": "1. Manager extends Employee and inherits name and salary.\n2. super(name, salary) sets name = Ravi and salary = 50000 in the parent constructor.\n3. this.bonus = 10000 sets the child's own field.\n4. totalSalary() = salary + bonus = 50000 + 10000 = 60000. Print Name: Ravi and Total Salary: 60000.",
+    "sampleIn": "Ravi\n50000 10000\n",
+    "sampleOut": "Name: Ravi\nTotal Salary: 60000"
+  },
+  {
+    "topic": "Inheritance & super",
+    "title": "Vehicle and Car Inheritance",
+    "diff": "Easy",
+    "stmt": "Task: Vehicle has brand and speed. Car extends Vehicle and adds doors, calling super in its constructor. Read the values and display all three.\nInput Format: Brand in the first line, speed and doors in the second line.\nOutput Format: Print Brand, Speed and Doors, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Vehicle {\n    String brand;\n    int speed;\n    Vehicle(String brand, int speed) {\n        this.brand = brand;\n        this.speed = speed;\n    }\n}\nclass Car extends Vehicle {\n    int doors;\n    Car(String brand, int speed, int doors) {\n        super(brand, speed);\n        this.doors = doors;\n    }\n    void display() {\n        System.out.println(\"Brand: \" + brand);\n        System.out.println(\"Speed: \" + speed);\n        System.out.println(\"Doors: \" + doors);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String brand = sc.nextLine();\n        int speed = sc.nextInt();\n        int doors = sc.nextInt();\n        Car c = new Car(brand, speed, doors);\n        c.display();\n    }\n}\n",
+    "logic": "1. Car extends Vehicle, inheriting brand and speed.\n2. super(brand, speed) runs the Vehicle constructor first: brand = Toyota, speed = 180.\n3. this.doors = 4 sets Car's own field.\n4. display() prints inherited and own fields together: Toyota, 180, 4.",
+    "sampleIn": "Toyota\n180 4\n",
+    "sampleOut": "Brand: Toyota\nSpeed: 180\nDoors: 4"
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Animal Sound Method Overriding",
+    "diff": "Easy",
+    "stmt": "Task: Animal has a sound() method. Dog and Cat override it. Read choice 1 for Dog or 2 for Cat, store the object in an Animal reference and call sound().\nInput Format: One integer choice, 1 or 2.\nOutput Format: Print 'Dog barks' for 1 or 'Cat meows' for 2.",
+    "code": "import java.util.Scanner;\nclass Animal {\n    void sound() {\n        System.out.println(\"Animal makes a sound\");\n    }\n}\nclass Dog extends Animal {\n    void sound() {\n        System.out.println(\"Dog barks\");\n    }\n}\nclass Cat extends Animal {\n    void sound() {\n        System.out.println(\"Cat meows\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int choice = sc.nextInt();\n        Animal a;\n        if (choice == 1) {\n            a = new Dog();\n        } else {\n            a = new Cat();\n        }\n        a.sound();\n    }\n}\n",
+    "logic": "1. Dog and Cat override sound() with the same name and parameters as Animal.\n2. choice = 1, so a = new Dog() but the reference type is Animal.\n3. At runtime Java looks at the actual object, not the reference type, so Dog's sound() runs. This is runtime polymorphism (dynamic dispatch).\n4. Print Dog barks.",
+    "sampleIn": "1\n",
+    "sampleOut": "Dog barks"
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Shape Area Method Overriding",
+    "diff": "Medium",
+    "stmt": "Task: Shape has an area() method returning 0. Circle and Rectangle override it. Read radius, length and breadth, and print both areas using Shape references.\nInput Format: Three numbers: radius, length and breadth in one line.\nOutput Format: Print 'Circle Area: X' and 'Rectangle Area: Y' with values rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\nclass Shape {\n    double area() {\n        return 0;\n    }\n}\nclass Circle extends Shape {\n    double radius;\n    Circle(double radius) {\n        this.radius = radius;\n    }\n    double area() {\n        return Math.PI * radius * radius;\n    }\n}\nclass Rectangle extends Shape {\n    double length;\n    double breadth;\n    Rectangle(double length, double breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n    double area() {\n        return length * breadth;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Shape s1 = new Circle(sc.nextDouble());\n        Shape s2 = new Rectangle(sc.nextDouble(), sc.nextDouble());\n        System.out.printf(\"Circle Area: %.2f%n\", s1.area());\n        System.out.printf(\"Rectangle Area: %.2f%n\", s2.area());\n    }\n}\n",
+    "logic": "1. Both objects are stored in Shape references, but each overrides area() differently.\n2. s1 actually holds a Circle with radius 5, so s1.area() runs Circle's version: PI * 5 * 5 = 78.54.\n3. s2 actually holds a Rectangle 4 by 3, so s2.area() runs Rectangle's version: 4 * 3 = 12.00.\n4. Same method call, different behaviour depending on the object: that is polymorphism.",
+    "sampleIn": "5 4 3\n",
+    "sampleOut": "Circle Area: 78.54\nRectangle Area: 12.00"
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Bank Interest Rate Overriding",
+    "diff": "Medium",
+    "stmt": "Task: Bank has a getRate() method. SBI overrides it to return 8 and HDFC to return 9. Read the principal and print the one-year interest from each bank using Bank references.\nInput Format: One number, the principal.\nOutput Format: Print 'SBI Interest: X' and 'HDFC Interest: Y' with values rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\nclass Bank {\n    double getRate() {\n        return 0;\n    }\n}\nclass SBI extends Bank {\n    double getRate() {\n        return 8;\n    }\n}\nclass HDFC extends Bank {\n    double getRate() {\n        return 9;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double principal = sc.nextDouble();\n        Bank b1 = new SBI();\n        Bank b2 = new HDFC();\n        System.out.printf(\"SBI Interest: %.2f%n\", principal * b1.getRate() / 100);\n        System.out.printf(\"HDFC Interest: %.2f%n\", principal * b2.getRate() / 100);\n    }\n}\n",
+    "logic": "1. SBI and HDFC override getRate() to return their own rates, 8 and 9.\n2. b1 holds an SBI object, so b1.getRate() returns 8 at runtime. Interest = 10000 * 8 / 100 = 800.00.\n3. b2 holds an HDFC object, so b2.getRate() returns 9. Interest = 10000 * 9 / 100 = 900.00.\n4. The parent Bank version returning 0 never runs for these objects.",
+    "sampleIn": "10000\n",
+    "sampleOut": "SBI Interest: 800.00\nHDFC Interest: 900.00"
+  },
+  {
+    "topic": "Overriding & Polymorphism",
+    "title": "Employee Salary Calculation Overriding",
+    "diff": "Medium",
+    "stmt": "Task: Employee has base salary and calculateSalary() returning the base salary. Manager overrides it to add bonus and Developer overrides it to add allowance. Read base salary, bonus and allowance, and print both salaries using Employee references.\nInput Format: Three integers: base salary, bonus and allowance in one line.\nOutput Format: Print 'Manager Salary: X' and 'Developer Salary: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Employee {\n    int baseSalary;\n    Employee(int baseSalary) {\n        this.baseSalary = baseSalary;\n    }\n    int calculateSalary() {\n        return baseSalary;\n    }\n}\nclass Manager extends Employee {\n    int bonus;\n    Manager(int baseSalary, int bonus) {\n        super(baseSalary);\n        this.bonus = bonus;\n    }\n    int calculateSalary() {\n        return baseSalary + bonus;\n    }\n}\nclass Developer extends Employee {\n    int allowance;\n    Developer(int baseSalary, int allowance) {\n        super(baseSalary);\n        this.allowance = allowance;\n    }\n    int calculateSalary() {\n        return baseSalary + allowance;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int base = sc.nextInt();\n        int bonus = sc.nextInt();\n        int allowance = sc.nextInt();\n        Employee e1 = new Manager(base, bonus);\n        Employee e2 = new Developer(base, allowance);\n        System.out.println(\"Manager Salary: \" + e1.calculateSalary());\n        System.out.println(\"Developer Salary: \" + e2.calculateSalary());\n    }\n}\n",
+    "logic": "1. Manager and Developer both extend Employee and override calculateSalary().\n2. e1 holds a Manager, so e1.calculateSalary() = baseSalary + bonus = 50000 + 10000 = 60000.\n3. e2 holds a Developer, so e2.calculateSalary() = baseSalary + allowance = 50000 + 5000 = 55000.\n4. super(baseSalary) in each child constructor sets the inherited field first.",
+    "sampleIn": "50000 10000 5000\n",
+    "sampleOut": "Manager Salary: 60000\nDeveloper Salary: 55000"
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Student Marks with Getter and Setter",
+    "diff": "Easy",
+    "stmt": "Task: Create a Student class with private name and marks. The setMarks() setter accepts only marks from 0 to 100, otherwise it stores 0. Read the values and print them using getters.\nInput Format: Name in the first line, marks in the second line.\nOutput Format: Print 'Name: X' and 'Marks: Y' on separate lines.",
+    "code": "import java.util.Scanner;\nclass Student {\n    private String name;\n    private int marks;\n    public void setName(String name) {\n        this.name = name;\n    }\n    public String getName() {\n        return name;\n    }\n    public void setMarks(int marks) {\n        if (marks >= 0 && marks <= 100) {\n            this.marks = marks;\n        } else {\n            this.marks = 0;\n        }\n    }\n    public int getMarks() {\n        return marks;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Student s = new Student();\n        s.setName(sc.nextLine());\n        s.setMarks(sc.nextInt());\n        System.out.println(\"Name: \" + s.getName());\n        System.out.println(\"Marks: \" + s.getMarks());\n    }\n}\n",
+    "logic": "1. Fields are private, so outside code cannot touch s.marks directly. Access is only through public getters and setters: this is encapsulation.\n2. setMarks(92) checks 92 >= 0 and 92 <= 100, both true, so this.marks = 92.\n3. If marks were 150, the setter would store 0 instead, protecting the object from invalid data.\n4. getName() and getMarks() return the stored values for printing.",
+    "sampleIn": "Asha\n92\n",
+    "sampleOut": "Name: Asha\nMarks: 92"
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Employee Salary Encapsulation",
+    "diff": "Easy",
+    "stmt": "Task: Create an Employee class with private name and salary, getters and setters, and annualSalary(). The salary setter stores 0 for a negative salary. Read the values and print name, salary and annual salary.\nInput Format: Name in the first line, monthly salary in the second line.\nOutput Format: Print Name, Salary and Annual Salary, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Employee {\n    private String name;\n    private int salary;\n    public void setName(String name) {\n        this.name = name;\n    }\n    public String getName() {\n        return name;\n    }\n    public void setSalary(int salary) {\n        if (salary >= 0) {\n            this.salary = salary;\n        } else {\n            this.salary = 0;\n        }\n    }\n    public int getSalary() {\n        return salary;\n    }\n    public int annualSalary() {\n        return salary * 12;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Employee e = new Employee();\n        e.setName(sc.nextLine());\n        e.setSalary(sc.nextInt());\n        System.out.println(\"Name: \" + e.getName());\n        System.out.println(\"Salary: \" + e.getSalary());\n        System.out.println(\"Annual Salary: \" + e.annualSalary());\n    }\n}\n",
+    "logic": "1. name and salary are private; main can only use setName, setSalary, getName, getSalary.\n2. setSalary(50000) passes the salary >= 0 check, so this.salary = 50000.\n3. annualSalary() is inside the class, so it can read the private salary directly: 50000 * 12 = 600000.\n4. Print Ravi, 50000 and 600000 through the getters and method.",
+    "sampleIn": "Ravi\n50000\n",
+    "sampleOut": "Name: Ravi\nSalary: 50000\nAnnual Salary: 600000"
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Person Age Validation",
+    "diff": "Easy",
+    "stmt": "Task: Create a Person class with private name and age. The age setter accepts only age above 0, otherwise it stores 0. Read the values and print name, age and whether the person is Adult (18 or above) or Minor.\nInput Format: Name in the first line, age in the second line.\nOutput Format: Print 'Name: X', 'Age: Y' and 'Adult' or 'Minor', each on its own line.",
+    "code": "import java.util.Scanner;\nclass Person {\n    private String name;\n    private int age;\n    public void setName(String name) {\n        this.name = name;\n    }\n    public String getName() {\n        return name;\n    }\n    public void setAge(int age) {\n        if (age > 0) {\n            this.age = age;\n        } else {\n            this.age = 0;\n        }\n    }\n    public int getAge() {\n        return age;\n    }\n    public boolean isAdult() {\n        return age >= 18;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Person p = new Person();\n        p.setName(sc.nextLine());\n        p.setAge(sc.nextInt());\n        System.out.println(\"Name: \" + p.getName());\n        System.out.println(\"Age: \" + p.getAge());\n        if (p.isAdult()) {\n            System.out.println(\"Adult\");\n        } else {\n            System.out.println(\"Minor\");\n        }\n    }\n}\n",
+    "logic": "1. Private fields with public getters/setters keep age protected from invalid values.\n2. setAge(20): 20 > 0 is true, so this.age = 20. A negative age would store 0.\n3. isAdult() checks age >= 18: 20 >= 18 is true.\n4. Print Name: Asha, Age: 20 and Adult.",
+    "sampleIn": "Asha\n20\n",
+    "sampleOut": "Name: Asha\nAge: 20\nAdult"
+  },
+  {
+    "topic": "Encapsulation",
+    "title": "Product Price and Quantity",
+    "diff": "Easy",
+    "stmt": "Task: Create a Product class with private name, price and quantity, getters and setters, and totalAmount(). Setters store 0 for negative values. Read the values and print name, price, quantity and total amount.\nInput Format: Name in the first line, price and quantity in the second line.\nOutput Format: Print Name, Price, Quantity and Total Amount, each on its own line with a label.",
+    "code": "import java.util.Scanner;\nclass Product {\n    private String name;\n    private int price;\n    private int quantity;\n    public void setName(String name) {\n        this.name = name;\n    }\n    public String getName() {\n        return name;\n    }\n    public void setPrice(int price) {\n        if (price >= 0) {\n            this.price = price;\n        } else {\n            this.price = 0;\n        }\n    }\n    public int getPrice() {\n        return price;\n    }\n    public void setQuantity(int quantity) {\n        if (quantity >= 0) {\n            this.quantity = quantity;\n        } else {\n            this.quantity = 0;\n        }\n    }\n    public int getQuantity() {\n        return quantity;\n    }\n    public int totalAmount() {\n        return price * quantity;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Product p = new Product();\n        p.setName(sc.nextLine());\n        p.setPrice(sc.nextInt());\n        p.setQuantity(sc.nextInt());\n        System.out.println(\"Name: \" + p.getName());\n        System.out.println(\"Price: \" + p.getPrice());\n        System.out.println(\"Quantity: \" + p.getQuantity());\n        System.out.println(\"Total Amount: \" + p.totalAmount());\n    }\n}\n",
+    "logic": "1. All three fields are private; values enter only through setters with validation.\n2. setPrice(50) and setQuantity(4) both pass the >= 0 check.\n3. totalAmount() = price * quantity = 50 * 4 = 200.\n4. Print Pen, 50, 4 and 200 using getters and totalAmount().",
+    "sampleIn": "Pen\n50 4\n",
+    "sampleOut": "Name: Pen\nPrice: 50\nQuantity: 4\nTotal Amount: 200"
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Deposit and Withdraw",
+    "diff": "Easy",
+    "stmt": "Task: Create a BankAccount class with private balance, deposit(), withdraw() and getBalance(). Read initial balance, deposit amount and withdraw amount, perform both operations and print the final balance.\nInput Format: Three integers: initial balance, deposit amount and withdraw amount in one line.\nOutput Format: Print 'Balance: X'.",
+    "code": "import java.util.Scanner;\nclass BankAccount {\n    private int balance;\n    BankAccount(int balance) {\n        this.balance = balance;\n    }\n    void deposit(int amount) {\n        balance = balance + amount;\n    }\n    void withdraw(int amount) {\n        if (amount <= balance) {\n            balance = balance - amount;\n        }\n    }\n    int getBalance() {\n        return balance;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        BankAccount acc = new BankAccount(sc.nextInt());\n        acc.deposit(sc.nextInt());\n        acc.withdraw(sc.nextInt());\n        System.out.println(\"Balance: \" + acc.getBalance());\n    }\n}\n",
+    "logic": "1. Constructor sets private balance = 1000. Balance can change only through deposit and withdraw.\n2. deposit(500): balance = 1000 + 500 = 1500.\n3. withdraw(300): 300 <= 1500 is true, so balance = 1500 - 300 = 1200.\n4. getBalance() returns 1200. Print Balance: 1200.",
+    "sampleIn": "1000 500 300\n",
+    "sampleOut": "Balance: 1200"
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Insufficient Balance Check",
+    "diff": "Easy",
+    "stmt": "Task: Create a BankAccount class with private balance and withdraw() that prints Insufficient Balance when the amount is more than the balance. Read initial balance and withdraw amount, try to withdraw and print the balance.\nInput Format: Two integers: initial balance and withdraw amount in one line.\nOutput Format: Print 'Insufficient Balance' if withdrawal fails, then print 'Balance: X'.",
+    "code": "import java.util.Scanner;\nclass BankAccount {\n    private int balance;\n    BankAccount(int balance) {\n        this.balance = balance;\n    }\n    void withdraw(int amount) {\n        if (amount <= balance) {\n            balance = balance - amount;\n        } else {\n            System.out.println(\"Insufficient Balance\");\n        }\n    }\n    int getBalance() {\n        return balance;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        BankAccount acc = new BankAccount(sc.nextInt());\n        acc.withdraw(sc.nextInt());\n        System.out.println(\"Balance: \" + acc.getBalance());\n    }\n}\n",
+    "logic": "1. Constructor sets balance = 1000.\n2. withdraw(1500) checks amount <= balance: 1500 <= 1000 is false.\n3. The else part prints Insufficient Balance and balance is not changed.\n4. Print Balance: 1000. The check inside withdraw protects the account from going negative.",
+    "sampleIn": "1000 1500\n",
+    "sampleOut": "Insufficient Balance\nBalance: 1000"
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Savings Account Interest",
+    "diff": "Medium",
+    "stmt": "Task: Create a BankAccount class with private balance, deposit() and getBalance(). SavingsAccount extends it and adds addInterest(rate) which deposits balance * rate / 100. Read balance and rate, add interest and print the interest and new balance.\nInput Format: Balance and rate of interest in one line.\nOutput Format: Print 'Interest: X' and 'Balance: Y' with values rounded to 2 decimal places.",
+    "code": "import java.util.Scanner;\nclass BankAccount {\n    private double balance;\n    BankAccount(double balance) {\n        this.balance = balance;\n    }\n    void deposit(double amount) {\n        balance = balance + amount;\n    }\n    double getBalance() {\n        return balance;\n    }\n}\nclass SavingsAccount extends BankAccount {\n    SavingsAccount(double balance) {\n        super(balance);\n    }\n    double addInterest(double rate) {\n        double interest = getBalance() * rate / 100;\n        deposit(interest);\n        return interest;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        SavingsAccount acc = new SavingsAccount(sc.nextDouble());\n        double rate = sc.nextDouble();\n        double interest = acc.addInterest(rate);\n        System.out.printf(\"Interest: %.2f%n\", interest);\n        System.out.printf(\"Balance: %.2f%n\", acc.getBalance());\n    }\n}\n",
+    "logic": "1. SavingsAccount constructor calls super(balance), setting private balance = 10000 in BankAccount.\n2. addInterest(5) cannot touch private balance directly, so it reads it with getBalance().\n3. interest = 10000 * 5 / 100 = 500. deposit(500) makes balance = 10500.\n4. Print Interest: 500.00 and Balance: 10500.00.",
+    "sampleIn": "10000 5\n",
+    "sampleOut": "Interest: 500.00\nBalance: 10500.00"
+  },
+  {
+    "topic": "Bank Account",
+    "title": "Transfer Money Between Two Accounts",
+    "diff": "Medium",
+    "stmt": "Task: Create a BankAccount class with private balance, deposit(), withdraw() returning true on success, getBalance() and transfer(other, amount). Read balance of account A, balance of account B and transfer amount. Transfer from A to B and print both balances.\nInput Format: Three integers: balance A, balance B and transfer amount in one line.\nOutput Format: Print 'Account A Balance: X' and 'Account B Balance: Y' on separate lines. Print 'Insufficient Balance' before them if transfer fails.",
+    "code": "import java.util.Scanner;\nclass BankAccount {\n    private int balance;\n    BankAccount(int balance) {\n        this.balance = balance;\n    }\n    void deposit(int amount) {\n        balance = balance + amount;\n    }\n    boolean withdraw(int amount) {\n        if (amount <= balance) {\n            balance = balance - amount;\n            return true;\n        }\n        return false;\n    }\n    void transfer(BankAccount other, int amount) {\n        if (withdraw(amount)) {\n            other.deposit(amount);\n        } else {\n            System.out.println(\"Insufficient Balance\");\n        }\n    }\n    int getBalance() {\n        return balance;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        BankAccount a = new BankAccount(sc.nextInt());\n        BankAccount b = new BankAccount(sc.nextInt());\n        int amount = sc.nextInt();\n        a.transfer(b, amount);\n        System.out.println(\"Account A Balance: \" + a.getBalance());\n        System.out.println(\"Account B Balance: \" + b.getBalance());\n    }\n}\n",
+    "logic": "1. Account A starts with 5000, account B with 3000. transfer amount is 1000.\n2. a.transfer(b, 1000) first calls withdraw(1000) on A: 1000 <= 5000 is true, so A balance = 5000 - 1000 = 4000 and it returns true.\n3. Because withdraw succeeded, other.deposit(1000) runs on B: B balance = 3000 + 1000 = 4000.\n4. If withdraw had failed, no deposit would happen and Insufficient Balance would print. Print both balances: 4000 and 4000.",
+    "sampleIn": "5000 3000 1000\n",
+    "sampleOut": "Account A Balance: 4000\nAccount B Balance: 4000"
+  }
+]
