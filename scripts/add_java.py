@@ -1,11 +1,33 @@
-import json, re, pathlib
-base=pathlib.Path.home()/"workspace/dsaa-cat1/judge-site"
-html=(base/"index.html").read_text()
-coding=json.loads((base/"java-coding.json").read_text())
-output=json.loads((base/"java-output.json").read_text())
-print(len(coding),len(output))
-# remove previous java injection if re-run
-html=re.sub(r'<!--JAVA-START-->.*?<!--JAVA-END-->','',html,flags=re.S)
+"""Inject the Java Coding / Predict Output tabs into index.html.
+
+Paths are resolved relative to this repo (scripts/..), so the script works
+from any checkout location and any working directory.
+
+Usage:
+    python3 scripts/add_java.py           # rewrite index.html in place
+    python3 scripts/add_java.py --check   # dry run: report entry counts and
+                                          # whether index.html would change,
+                                          # write nothing; exit 1 if it would
+"""
+import argparse, json, re, pathlib, sys
+
+BASE = pathlib.Path(__file__).resolve().parent.parent
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--check", action="store_true",
+                    help="dry run: report counts and whether index.html "
+                         "would change, without writing (exit 1 if it would)")
+args = parser.parse_args()
+
+index_path = BASE / "index.html"
+original = index_path.read_text()
+html = original
+coding = json.loads((BASE / "data" / "java-coding.json").read_text())
+output = json.loads((BASE / "data" / "java-output.json").read_text())
+print(len(coding), len(output))
+# remove previous java injection if re-run (consume the surrounding
+# newlines too, otherwise each re-run adds another blank line)
+html=re.sub(r'\n?<!--JAVA-START-->.*?<!--JAVA-END-->\n?','',html,flags=re.S)
 html=re.sub(r'/\*JAVA-START\*/.*?/\*JAVA-END\*/','',html,flags=re.S)
 # tabs
 if 'tabJava' not in html:
@@ -15,16 +37,13 @@ else:
     html=re.sub(r'Java Coding — \d+','Java Coding — '+str(len(coding)),html)
     html=re.sub(r'Predict Output — \d+','Predict Output — '+str(len(output)),html)
 # update show functions to hide java wraps
-for fn in ['showMCQ','showCoding']:
-    pass
 html=html.replace("function showMCQ(){document.getElementById('solwrap').style.display='none';",
  "function showMCQ(){hideJava();document.getElementById('solwrap').style.display='none';")
 html=html.replace("function showCoding(){document.getElementById('solwrap').style.display='none';",
  "function showCoding(){hideJava();document.getElementById('solwrap').style.display='none';")
 html=html.replace("function showSol(){document.getElementById('wrap').style.display='none';",
  "function showSol(){hideJava();document.getElementById('wrap').style.display='none';")
-# data + UI before </body>
-data=json.dumps({"coding":coding,"output":output},ensure_ascii=False).replace('</script>','<\\/script>')
+# UI before </body> (question data itself is fetched at runtime, not embedded)
 inject=f'''<!--JAVA-START-->
 <div id="javawrap" style="display:none;overflow:auto;padding:24px;max-width:980px;margin:0 auto;width:100%">
 <h1 style="color:#0e141e;margin:0 0 6px">Java Coding — Pen-Paper Level</h1>
@@ -48,5 +67,15 @@ function renderOut(){{if(!JAVA)return;let tp=document.getElementById('outtopic')
 <!--JAVA-END-->
 '''
 html=html.replace('</body>',inject+'</body>')
-(base/"index.html").write_text(html)
+
+if args.check:
+    print(f"java-coding: {len(coding)} entries")
+    print(f"java-output: {len(output)} entries")
+    if html == original:
+        print("index.html: up to date (injection would not change it)")
+        sys.exit(0)
+    print("index.html: STALE (injection would change it; run without --check)")
+    sys.exit(1)
+
+index_path.write_text(html)
 print("size",len(html))
