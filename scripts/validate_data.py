@@ -9,7 +9,10 @@ relative to this repo, overridable for testing):
     that reads no input legitimately has no sample input)
   - no unexpected fields (catches typos like "titel" that the UI would
     silently render as undefined)
-  - titles are unique within each file
+  - titles are unique within each file, ignoring case and extra spacing
+    ("Factorial" vs " factorial " would render as two identical cards)
+  - title and topic carry no leading/trailing whitespace (they are used
+    verbatim as card headings and filter values)
   - diff, when present, is one of Easy / Medium / Hard
   - topic is present and non-empty (the UI groups and filters by it)
 
@@ -77,11 +80,17 @@ def validate(path, kind):
         title = entry.get("title")
         if isinstance(title, str) and title.strip():
             where += f" ({title!r})"
-            if title in seen_titles:
+            key = " ".join(title.split()).casefold()
+            if key in seen_titles:
                 errors.append(
-                    f"{where}: duplicate title, first seen at index {seen_titles[title]}")
+                    f"{where}: duplicate title, first seen at index {seen_titles[key]}")
             else:
-                seen_titles[title] = i
+                seen_titles[key] = i
+        for field in ("title", "topic"):
+            value = entry.get(field)
+            if isinstance(value, str) and value != value.strip():
+                errors.append(
+                    f"{where}: field {field!r} has leading/trailing whitespace")
 
         for field, non_empty in schema.items():
             if field not in entry:

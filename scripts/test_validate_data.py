@@ -41,6 +41,12 @@ class ValidateDataTest(unittest.TestCase):
         self.assertTrue(any("duplicate title" in e for e in errors))
         self.assertTrue(any("diff 'Extreme'" in e for e in errors))
 
+    def test_near_duplicate_titles_and_padded_fields(self):
+        _, errors = self.validate([CODING, dict(CODING, title=" factorial  ", topic="Loops ")])
+        self.assertTrue(any("duplicate title" in e for e in errors))
+        self.assertTrue(any("'title' has leading/trailing" in e for e in errors))
+        self.assertTrue(any("'topic' has leading/trailing" in e for e in errors))
+
     def test_empty_required_and_non_string_fields(self):
         _, errors = self.validate([dict(CODING, topic="  ", code=42)])
         self.assertTrue(any("field 'topic' is empty" in e for e in errors))
