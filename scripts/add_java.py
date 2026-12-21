@@ -22,6 +22,16 @@ args = parser.parse_args()
 index_path = BASE / "index.html"
 original = index_path.read_text()
 html = original
+# Fail loudly instead of silently writing a page with no Java tabs if the
+# anchors this script depends on are renamed in index.html.
+for anchor in ("</body>", "function showMCQ(){", "function showCoding(){",
+               "function showSol(){"):
+    if anchor not in html:
+        sys.exit(f"add_java: anchor {anchor!r} not found in index.html; "
+                 "update the injection script, nothing written")
+if "tabJava" not in html and "Solutions — 128</b></nav>" not in html:
+    sys.exit("add_java: nav anchor 'Solutions — 128</b></nav>' not found in "
+             "index.html; update the injection script, nothing written")
 coding = json.loads((BASE / "data" / "java-coding.json").read_text())
 output = json.loads((BASE / "data" / "java-output.json").read_text())
 print(len(coding), len(output))
