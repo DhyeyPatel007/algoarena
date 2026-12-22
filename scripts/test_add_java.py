@@ -1,0 +1,34 @@
+"""Tests for add_java.py's injected Java tabs.
+
+Run: python3 -m unittest scripts.test_add_java (from the repo root).
+The script itself runs at import time, so it is exercised as a subprocess
+in --check mode, which writes nothing.
+"""
+import pathlib
+import subprocess
+import sys
+import unittest
+
+BASE = pathlib.Path(__file__).resolve().parent.parent
+
+
+class AddJavaTest(unittest.TestCase):
+    def test_index_is_up_to_date_with_injection(self):
+        result = subprocess.run(
+            [sys.executable, str(BASE / "scripts" / "add_java.py"), "--check"],
+            capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("up to date", result.stdout)
+
+    def test_injected_loader_handles_failure_and_dedupes(self):
+        html = (BASE / "index.html").read_text()
+        # A failed question-data fetch must say so (and allow retry by
+        # reopening the tab), not leave a blank list with an unhandled
+        # rejection; concurrent tab clicks share one in-flight fetch.
+        self.assertIn("Could not load Java questions", html)
+        self.assertIn("JAVA_P", html)
+        self.assertIn("if(!r.ok)throw new Error('HTTP '+r.status)", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
