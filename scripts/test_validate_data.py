@@ -12,7 +12,10 @@ import validate_data
 
 def write(tmp, data):
     p = pathlib.Path(tmp) / "data.json"
-    p.write_text(data if isinstance(data, str) else json.dumps(data))
+    if isinstance(data, bytes):
+        p.write_bytes(data)
+    else:
+        p.write_text(data if isinstance(data, str) else json.dumps(data))
     return p
 
 
@@ -57,6 +60,17 @@ class ValidateDataTest(unittest.TestCase):
         self.assertTrue(self.validate([])[1])
         self.assertTrue(self.validate("{not json")[1])
         self.assertTrue(self.validate([42])[1])
+
+    def test_duplicate_json_keys_are_reported(self):
+        raw = json.dumps([CODING]).replace(
+            '"title": "Factorial"', '"title": "Hidden", "title": "Factorial"')
+        _, errors = self.validate(raw)
+        self.assertTrue(any("duplicate key 'title'" in e for e in errors), errors)
+
+    def test_invalid_utf8_is_a_clean_error(self):
+        count, errors = self.validate(b'[{"title": "\xff"}]')
+        self.assertEqual(count, 0)
+        self.assertTrue(any("not valid UTF-8" in e for e in errors), errors)
 
     def test_real_data_files_are_valid(self):
         for kind, name in (("coding", "java-coding.json"), ("output", "java-output.json")):

@@ -3,7 +3,9 @@
 Checks data/java-coding.json and data/java-output.json (paths resolved
 relative to this repo, overridable for testing):
 
-  - file is valid JSON holding a non-empty list of objects
+  - file is valid UTF-8 JSON holding a non-empty list of objects, with no
+    duplicate keys in any object (json.loads would silently keep the last
+    value, so a duplicated "title" would hide the first one)
   - every entry has its required fields, each a non-empty string
     (sampleIn must be present and a string, but may be empty: a program
     that reads no input legitimately has no sample input)
@@ -58,13 +60,27 @@ def validate(path, kind):
     """Return (entry_count, [error, ...]) for one data file."""
     errors = []
     try:
-        raw = path.read_text()
+        raw = path.read_bytes().decode("utf-8")
     except OSError as exc:
         return 0, [f"{path}: cannot read file ({exc})"]
+    except UnicodeDecodeError as exc:
+        return 0, [f"{path}: not valid UTF-8 ({exc})"]
+    duplicate_keys = []
+
+    def reject_duplicates(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                duplicate_keys.append(key)
+            obj[key] = value
+        return obj
+
     try:
-        data = json.loads(raw)
+        data = json.loads(raw, object_pairs_hook=reject_duplicates)
     except json.JSONDecodeError as exc:
         return 0, [f"{path}: invalid JSON ({exc})"]
+    for key in duplicate_keys:
+        errors.append(f"{path}: duplicate key {key!r} in a JSON object")
     if not isinstance(data, list):
         return 0, [f"{path}: top level must be a JSON list, got {type(data).__name__}"]
     if not data:
