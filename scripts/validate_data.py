@@ -118,7 +118,10 @@ def validate(path, kind):
             elif non_empty and not entry[field].strip():
                 errors.append(f"{where}: field {field!r} is empty")
 
-        if "diff" in entry and entry["diff"] not in ALLOWED_DIFF:
+        # isinstance first: a list/dict diff is unhashable, so set
+        # membership would crash the validator instead of reporting it.
+        if "diff" in entry and (not isinstance(entry["diff"], str)
+                                or entry["diff"] not in ALLOWED_DIFF):
             errors.append(
                 f"{where}: diff {entry['diff']!r} not in {sorted(ALLOWED_DIFF)}")
 

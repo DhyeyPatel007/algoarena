@@ -44,6 +44,14 @@ class ValidateDataTest(unittest.TestCase):
         self.assertTrue(any("duplicate title" in e for e in errors))
         self.assertTrue(any("diff 'Extreme'" in e for e in errors))
 
+    def test_non_string_diff_is_reported_not_a_crash(self):
+        # A list/dict diff is unhashable: checking it against the allowed
+        # set directly raised TypeError and killed the whole validation.
+        for bad_diff in (["Easy"], {"level": "Easy"}, 3, None):
+            _, errors = self.validate([dict(CODING, diff=bad_diff)])
+            self.assertTrue(any("diff" in e and "not in" in e for e in errors),
+                            (bad_diff, errors))
+
     def test_near_duplicate_titles_and_padded_fields(self):
         _, errors = self.validate([CODING, dict(CODING, title=" factorial  ", topic="Loops ")])
         self.assertTrue(any("duplicate title" in e for e in errors))
