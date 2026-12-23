@@ -29,6 +29,15 @@ class AddJavaTest(unittest.TestCase):
         self.assertIn("JAVA_P", html)
         self.assertIn("if(!r.ok)throw new Error('HTTP '+r.status)", html)
 
+    def test_copy_question_uses_sample_input_output_fields(self):
+        html = (BASE / "index.html").read_text()
+        # PROBS tests are {sample, input, output} objects, so indexing
+        # them as p.tests[j][0] copies "undefined" sample I/O.
+        self.assertIn("p.tests[j].input", html)
+        self.assertIn("p.tests[j].output", html)
+        self.assertNotIn("p.tests[j][0]", html)
+        self.assertNotIn("p.tests[j][1]", html)
+
 
 if __name__ == "__main__":
     unittest.main()
