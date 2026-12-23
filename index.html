@@ -184,7 +184,7 @@ async function runOne(code,stdin){
  }
 }
 async function judge(all){
- save();const p=PROBS[cur],code=getCode();
+ save();const judged=cur,p=PROBS[cur],code=getCode(); // nav stays enabled during the await below, so credit/results must use judged, not whatever cur is when tests finish
  const tests=all?p.tests:p.tests.slice(0,2);
  $('runBtn').disabled=$('subBtn').disabled=true;
  $('status').textContent=all?'Submitting — running all tests…':'Running sample tests…';
@@ -203,12 +203,12 @@ async function judge(all){
   });
   const allOk=all&&passed==tests.length;
   html=`<div class="verdict ${passed==tests.length?'pass':'fail'}">${allOk?'🎉 Accepted — all tests passed':(all?'Wrong Answer':'')+' '+passed+' / '+tests.length+' tests passed'}</div>`+html;
-  if(allOk){done[cur]=1;localStorage.setItem('finaldone',JSON.stringify(done));renderList();
-   if(cur<PROBS.length-1)html+=`<p><button class="act" style="background:#00a651;color:#fff" onclick="go(${cur+1})">Next Problem →</button></p>`;}
-  $('results').innerHTML=html;$('status').textContent='';
+  if(allOk){done[judged]=1;localStorage.setItem('finaldone',JSON.stringify(done));renderList();
+   if(judged<PROBS.length-1)html+=`<p><button class="act" style="background:#00a651;color:#fff" onclick="go(${judged+1})">Next Problem →</button></p>`;}
+  if(cur===judged){$('results').innerHTML=html;$('status').textContent='';}
  }catch(e){
-  $('results').innerHTML='<div class="fail"><b>Could not reach the judge server.</b> '+esc(e.message)+'. If you opened this inside a preview pane, open the link in Chrome instead — previews block outside requests.</div>';
-  $('status').textContent='';
+  if(cur===judged){$('results').innerHTML='<div class="fail"><b>Could not reach the judge server.</b> '+esc(e.message)+'. If you opened this inside a preview pane, open the link in Chrome instead — previews block outside requests.</div>';
+  $('status').textContent='';}
  }
  $('runBtn').disabled=$('subBtn').disabled=false;
 }

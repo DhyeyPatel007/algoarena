@@ -62,6 +62,17 @@ class AddJavaTest(unittest.TestCase):
         self.assertNotIn("p.tests[j][0]", html)
         self.assertNotIn("p.tests[j][1]", html)
 
+    def test_judge_credits_the_problem_that_was_submitted(self):
+        html = (BASE / "index.html").read_text()
+        # Prev/Next/select stay enabled while tests run, so using the
+        # live `cur` on completion would mark whichever problem the
+        # user navigated to as solved and paint results onto it.
+        self.assertIn("const judged=cur", html)
+        self.assertIn("done[judged]=1", html)
+        self.assertIn("go(${judged+1})", html)
+        self.assertIn("if(cur===judged)", html)
+        self.assertNotIn("done[cur]=1", html)
+
 
 if __name__ == "__main__":
     unittest.main()
