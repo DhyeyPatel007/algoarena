@@ -32,6 +32,15 @@ for anchor in ("</body>", "function showMCQ(){", "function showCoding(){",
 if "tabJava" not in html and "Solutions — 128</b></nav>" not in html:
     sys.exit("add_java: nav anchor 'Solutions — 128</b></nav>' not found in "
              "index.html; update the injection script, nothing written")
+# A lone START/END marker (e.g. an edit deleted one) would survive the
+# removal below and a fresh copy would be injected next to it, duplicating
+# the Java tabs and element ids. Refuse instead of corrupting the page.
+for start, end in (("<!--JAVA-START-->", "<!--JAVA-END-->"),
+                   ("/*JAVA-START*/", "/*JAVA-END*/")):
+    if html.count(start) != html.count(end):
+        sys.exit(f"add_java: mismatched injection markers {start!r} "
+                 f"({html.count(start)}) vs {end!r} ({html.count(end)}) "
+                 "in index.html; fix the markers, nothing written")
 coding = json.loads((BASE / "data" / "java-coding.json").read_text())
 output = json.loads((BASE / "data" / "java-output.json").read_text())
 print(len(coding), len(output))

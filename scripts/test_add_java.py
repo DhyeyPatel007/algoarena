@@ -5,8 +5,10 @@ The script itself runs at import time, so it is exercised as a subprocess
 in --check mode, which writes nothing.
 """
 import pathlib
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
@@ -28,6 +30,28 @@ class AddJavaTest(unittest.TestCase):
         self.assertIn("Could not load Java questions", html)
         self.assertIn("JAVA_P", html)
         self.assertIn("if(!r.ok)throw new Error('HTTP '+r.status)", html)
+
+    def test_orphan_injection_marker_fails_without_writing(self):
+        # Deleting <!--JAVA-END--> used to leave the old injection in
+        # place and add a second copy (duplicate tabs/ids) on re-run.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = pathlib.Path(tmp)
+            (base / "scripts").mkdir()
+            (base / "data").mkdir()
+            shutil.copy(BASE / "scripts" / "add_java.py",
+                        base / "scripts" / "add_java.py")
+            for name in ("java-coding.json", "java-output.json"):
+                shutil.copy(BASE / "data" / name, base / "data" / name)
+            broken = (BASE / "index.html").read_text().replace(
+                "<!--JAVA-END-->", "")
+            (base / "index.html").write_text(broken)
+            result = subprocess.run(
+                [sys.executable, str(base / "scripts" / "add_java.py")],
+                capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0,
+                                result.stdout + result.stderr)
+            self.assertIn("mismatched injection markers", result.stderr)
+            self.assertEqual((base / "index.html").read_text(), broken)
 
     def test_copy_question_uses_sample_input_output_fields(self):
         html = (BASE / "index.html").read_text()
